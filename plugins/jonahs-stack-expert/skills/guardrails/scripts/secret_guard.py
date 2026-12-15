@@ -129,7 +129,10 @@ class Rehearsal:
         # A repo can name its own programs to run on `git add` (clean filters). Rehearsing would run them early,
         # before the person said yes, so in a repo like that we skip the rehearsal and say we're unsure instead.
         programs = self.ask(folder, "config", "--get-regexp", r"^filter\..*\.(clean|process)$") or ""
-        self.risky = any(not line.startswith("filter.lfs.") for line in programs.splitlines() if line.strip())
+        # Only the exact "lfs" filter is made harmless by self.settings. A name like filter.lfs.x.clean is a
+        # different filter (subsection "lfs.x"), so compare the whole middle part of the key, not its start.
+        keys = [line.split()[0].lower() for line in programs.splitlines() if line.strip()]
+        self.risky = any(k[len("filter."):k.rfind(".")] != "lfs" for k in keys)
         if self.risky:
             self.unsure = True
             return
@@ -141,10 +144,13 @@ class Rehearsal:
         self.env.update(GIT_INDEX_FILE=os.path.join(temp, "index"), GIT_OBJECT_DIRECTORY=os.path.join(temp, "objects"),
                         GIT_ALTERNATE_OBJECT_DIRECTORIES=os.pathsep.join(filter(None, others)))
 
+    CHANGES_INDEX = {"add", "stage", "rm", "mv", "reset", "restore", "read-tree", "update-index", "checkout", "apply"}
+
     def ask(self, folder, *args):
-        if args and args[0] == "add" and getattr(self, "risky", False):
-            return None
         """Run git. Its output, or None when it failed or ran out of time."""
+        # In a risky repo the index was never swapped for a copy, so nothing that writes to it may run.
+        if args and args[0] in self.CHANGES_INDEX and getattr(self, "risky", False):
+            return None
         left = self.deadline - time.monotonic()
         if left <= 0:
             return None
@@ -157,6 +163,8 @@ class Rehearsal:
 
     def replay(self, git, folder):
         """Do what an earlier step in the command would do to the index. Only ever changes the copy."""
+        if getattr(self, "risky", False):
+            return                                  # no copy was made, so there's nothing safe to change
         if self.ask(folder, "rev-parse", "--show-toplevel") != self.top + "\n":
             return                                  # that step is about some other repo
         args, flags = git.args, short_flags(git.args)

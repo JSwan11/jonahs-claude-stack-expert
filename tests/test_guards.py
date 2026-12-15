@@ -130,6 +130,25 @@ class TestSecretGuard(Base):
         self.commit("git add -A && git commit -m notes")
         self.assertFalse(marker.exists())
 
+    def test_a_lookalike_lfs_filter_name_still_counts_as_risky(self):
+        marker = self.project / "filter-ran.txt"
+        script = self.write("touch.py", "import pathlib,sys\npathlib.Path(sys.argv[1]).write_text('x')\n"
+                            "sys.stdout.write(sys.stdin.read())\n")
+        self.git("config", "filter.lfs.shop.clean", f'"{sys.executable}" "{script.as_posix()}" "{marker.as_posix()}"')
+        self.write(".gitattributes", "*.txt filter=lfs.shop\n")
+        self.write("notes.txt", "price list\n")
+        self.commit("git add -A && git commit -m notes")
+        self.assertFalse(marker.exists())
+
+    def test_a_risky_repo_index_is_left_alone(self):
+        self.git("config", "filter.shop.clean", "cat")
+        self.write("keep.txt", "keep\n")
+        self.git("add", "keep.txt")
+        self.commit("git rm --cached keep.txt && git commit -m x")
+        staged = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=self.project,
+                                capture_output=True, text=True).stdout
+        self.assertIn("keep.txt", staged)
+
     def test_known_key_shapes(self):
         shapes = {
             "github": fake("gh" + "p_", 36), "github-fine": fake("github" + "_pat_", 60),
