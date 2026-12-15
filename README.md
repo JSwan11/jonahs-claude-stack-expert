@@ -1,0 +1,122 @@
+# Jonah's Claude Stack: Expert Edition
+
+This is how I run a whole business with Claude: a team of specialists with written methods, a line of
+checks every job has to pass, and notes that carry from one chat to the next. You can read it, borrow
+from it, or install the whole thing.
+
+| | |
+|---|---|
+| **72 expert helpers** | Art director, copywriter, fact checker, offer architect, video editor and 67 more. Each one has its own methods, a definition of done, and a list of what it won't do. |
+| **24 skills** | Design rules, a human-writing checker, a hook scorer, a guided setup, and seven business and marketing experts. |
+| **A panel of seven experts** | Playbooks built from the public work of Hormozi, Schwartz, Brunson, MrBeast, Weiss, Gerber and McNeill, with a method for settling it when they disagree. |
+| **5 safety guards** | Small programs that stop common mistakes, like saving a password online or saying "done" with no proof. They're off until you turn them on. |
+| **340 tools, posts and ideas, judged** | What I use, what's worth trying, what I passed on and why. |
+
+Made by Jonah at [builtbyjonah.ca](https://builtbyjonah.ca).
+
+## Start here
+
+Short on time? Read these three:
+
+1. **[One job, start to finish](docs/example-job/01-request.md)**. A made-up furniture repair shop asks for a page. Watch the brief, the first draft, the expert pass, the checks that send it back, and the final copy.
+2. **[How a job runs](docs/HOW-A-JOB-RUNS.md)**. The same path, explained.
+3. **[The quality checks](docs/QUALITY-CHECKS.md)**. What each one catches and who runs it.
+
+Then open a helper. Try [the Canadian accountant](plugins/jonahs-stack-expert/agents/small-business-accountant-canada.md), [the texting rules checker](plugins/jonahs-stack-expert/agents/sms-compliance-specialist.md) or [the Google Sheets script writer](plugins/jonahs-stack-expert/agents/google-apps-script-engineer.md).
+
+## Why the work comes out good
+
+```mermaid
+flowchart LR
+    A[Your request] --> B[Brief<br/>who it's for, the goal,<br/>the facts, the example to beat]
+    B --> C[The right helper<br/>makes it]
+    C --> D[Expert pass<br/>on the finished draft]
+    D --> E{Checks by helpers<br/>who didn't make it}
+    E -- gap found --> C
+    E -- passes --> F[You say yes]
+    F --> G[Notes saved<br/>for the next chat]
+```
+
+- **The maker never grades their own work.** A separate helper opens the real page, file or video and checks it.
+- **"Is this good?" is the wrong question.** Claude will nearly always say yes. The critic gets one strong example and has to say which one wins, and the single biggest reason.
+- **Facts get traced.** Every claim goes back to where it came from, or it comes out.
+- **Writing gets checked by a program as well as a person.** It flags the habits that make copy sound like AI.
+- **A person has the last word.** Nothing gets sent, posted, bought or deleted without a yes.
+
+## What's inside
+
+**The helpers.** The full list, by kind of work, is in [SEATS.md](plugins/jonahs-stack-expert/skills/setup-expert/references/SEATS.md).
+
+| Area | A few of them |
+|---|---|
+| Running the work | team-lead, reality-checker, gauntlet-critic, fact-checker, build-scoping-estimator, delivery-time-auditor |
+| Brand, offers and sales | brand-strategist, offer-architect, funnel-architect, sales-conversion-specialist, growth-lead, launch-strategist |
+| Websites and design | art-director, ux-ui-designer, web-developer, motion-designer, information-designer, print-production-specialist |
+| Words | conversion-copywriter, hook-copywriter, email-marketing-specialist, sms-compliance-specialist |
+| Video and social | short-form-video-editor, retention-strategist, video-frame-designer, podcast-repurposing-specialist, trend-researcher |
+| AI for a business | ai-stack-architect, automation-analyst, ai-walkthrough-designer, ai-efficiency-engineer |
+| Money and operations | financial-model-reviewer, small-business-accountant-canada, operations-analyst, sop-architect |
+
+**The expert panel.** Ask `/expert-panel` about a price, an offer, a hire or a launch. It picks the two to four
+experts whose work fits, gives you each one's take, shows where they clash, and ends with one recommendation.
+They're built from talks, videos, interviews and outside summaries. The books weren't read, and each playbook says where
+it's thin. None of these people are connected to this project.
+
+**The safety guards.** Ask `/guardrails` to walk you through them. It explains each guard, backs up your settings,
+and turns on only the ones you pick. They catch mistakes; they aren't a security system. The limits are written down in
+[GUARDS.md](plugins/jonahs-stack-expert/skills/guardrails/references/GUARDS.md).
+
+**The guides.**
+
+- [How a job runs](docs/HOW-A-JOB-RUNS.md) and [the quality checks](docs/QUALITY-CHECKS.md)
+- [Spending wisely](docs/SPENDING-WISELY.md): strong work without burning through your plan
+- [How the reels get made](docs/REELS.md): the whole process, explained. The code isn't included.
+- [Six procedures](docs/procedures/) you can copy, and [a blank one](docs/procedures/TEMPLATE.md) to fill in
+
+**The stack list.** Every AI tool and idea I've looked at, with the decision and the reason:
+[in use and worth trying](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK.md), and
+[passed on](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK-SKIPPED.md).
+
+**Notes that carry over.** Each project keeps a short `PROGRESS.md`. A new chat reads the latest entry before you type
+anything, and `/wrap-up` writes the next one and proves it's saved.
+
+## Install it
+
+You can read everything here without installing a thing. To use it, you need the
+[Claude desktop app](https://claude.com/download) on a paid plan. This repo is private, so accept your invite first.
+
+1. Open the Claude app, click **Code**, and open a new folder for your Claude work.
+2. Paste this and press Enter:
+
+```txt
+I've accepted an invite to the private GitHub repo JSwan11/jonahs-claude-stack-expert. Help me sign in to GitHub on this computer with the GitHub CLI (I'll run gh auth login --web myself in a terminal, then gh auth setup-git), asking before you install anything. Then read SETUP.md from that repo with gh and follow it.
+```
+
+Claude walks you through the rest and asks before every change. You sign in on GitHub's own page, never in the chat.
+
+**Comfortable with a terminal?** Once you're signed in to GitHub:
+
+```bash
+claude plugin marketplace add JSwan11/jonahs-claude-stack-expert
+claude plugin install jonahs-stack-expert@jonahs-claude-stack-expert
+```
+
+Then start a new chat and type `/setup-expert Build my Claude setup. Start with Part 0.`
+
+If you already have the starter version, uninstall it first. This one includes all of it, and running both gives you
+two of everything.
+
+## Good to know
+
+- Claude loads a one-line description of each helper until you use it. The work itself is what uses up your plan, and most helpers run on one of Claude's stronger models. On a smaller plan, save the big jobs for when they matter.
+- It never asks for passwords or keys, and unwanted files get moved to a folder called `_old`, never deleted.
+- Every business and person in the examples is made up. There's no client work in this repo.
+- The years of experience in each helper are a role for Claude to play. The named methods and checks do the work.
+- To update, ask Claude to "update the jonahs-stack-expert plugin", then start a new chat.
+
+## Credits and licence
+
+My own parts are under the [MIT License](LICENSE). Six design skills come from other people's open projects and keep
+their own licences in their folders: platform-design-skills (MIT, three skills), Kyle Zantos's design-motion-principles
+(MIT), Vercel's web-interface-guidelines (MIT) and Paul Bakaus's Impeccable (Apache 2.0). The writing check runs on
+[Vale](https://vale.sh) by errata-ai (MIT).

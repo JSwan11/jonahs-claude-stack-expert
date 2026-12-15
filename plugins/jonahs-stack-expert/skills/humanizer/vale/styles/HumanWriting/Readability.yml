@@ -1,0 +1,6 @@
+extends: readability
+message: "Grade %s. Public copy should read below grade 8 unless your readers are specialists."
+level: warning
+grade: 8
+metrics:
+  - Flesch-Kincaid

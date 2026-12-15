@@ -1,0 +1,13 @@
+extends: existence
+message: "'%s' is padding -- delete it and the sentence means the same thing."
+level: suggestion
+ignorecase: true
+tokens:
+  - in order to
+  - at this point in time
+  - due to the fact that
+  - it is important to note that
+  - needless to say
+  - at the end of the day
+  - when it comes to
+  - the fact of the matter is

@@ -1,0 +1,32 @@
+extends: substitution
+message: "Over-formal: use '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  leverage: use
+  leveraging: using
+  utili[sz]e: use
+  utili[sz]ing: using
+  navigat(e|ing) the (landscape|complexities|complexity|world of|journey|challenges|ever): figure out the
+  craft (a|an|the|your|our|compelling): write
+  cultivate (a |an )?(sense|culture|community|connection|relationship|audience|presence): build
+  harness the power of: use
+  elevate(s)? (your|the|our|their) (brand|game|business|content|presence|experience|marketing|copy|style): lift
+  streamline: simplify
+  delve: dig
+  delves: digs
+  seamless(ly)?: smooth
+  robust: strong
+  empower(s)?: help
+  unlock(s)? (your|the|new): get
+  foster(s)? (a |an )?(sense|culture|community|connection|growth|relationship|environment): build
+  resonate(s)? with: land with
+  facilitate(s)?: help
+  showcas(e|es|ing): show
+  testament to: proof of
+  tapestry: mix
+  ever-evolving: changing
+  evolving landscape: changing field
+  in today.s fast-paced: today
+  embark on: start
+  meticulous(ly)?: careful

@@ -1,0 +1,18 @@
+extends: existence
+message: "False buildup ('%s') -- cut the windup and say the point."
+level: warning
+ignorecase: true
+tokens:
+  - "here.s the (thing|kicker|catch|twist|truth|secret|deal)"
+  - "here.s what (nobody|no one) (tells|told) you"
+  - "what (nobody|no one) tells you"
+  - "and honestly(?=[?])"
+  - "(?<![a-z] )the truth(?=[?])"
+  - "(?<![a-z] )the (real )?answer(?=[?])"
+  - "want to know the (real )?secret"
+  - "the (real|dirty little) secret(?=[?:])"
+  - "let that sink in"
+  - "spoiler alert"
+  - "plot twist"
+  - "let.s be (clear|honest|real)"
+  - "let me (explain|be clear)"

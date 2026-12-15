@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171F2B">
+<title>Your Claude setup map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap">
+<style>
+  /* builtbyjonah colours: paper, ink, slate and steel */
+  :root {
+    --paper: #F3F1EA;
+    --paper-2: #EAE6DC;
+    --card: #FBFAF6;
+    --mist: #E4E8EC;
+    --ink: #1B2330;
+    --ink-soft: #566070;
+    --rule: #E0DCD2;
+    --slate: #34506E;
+    --steel: #7CA0CA;
+    --navy: #171F2B;
+    --hero: #171F2B;
+    --on-navy: #F3F1EA;
+    --on-navy-soft: #9AA7B8;
+    --line-navy: #2C3645;
+    --dot: #34506E;
+    --dot-ink: #F3F1EA;
+    --core: #171F2B;
+    --diagram: #34506E;
+    --serif: "DM Serif Display", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #11161F;
+      --paper-2: #1B2330;
+      --card: #171F2B;
+      --mist: #1B2330;
+      --ink: #F3F1EA;
+      --ink-soft: #9AA7B8;
+      --rule: #2C3645;
+      --slate: #7CA0CA;
+      --dot: #7CA0CA;
+      --dot-ink: #11161F;
+      --hero: #1F2A3A;
+      --line-navy: #35445A;
+      --core: #34506E;
+      --diagram: #7CA0CA;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  p, ol, ul { margin: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.005em; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.15; }
+  h3, h4 { font-size: 17px; line-height: 1.3; margin: 0; font-weight: 600; }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 0 20px; }
+  .eyebrow { font: 500 13px/1.4 var(--mono); color: var(--ink-soft); letter-spacing: 0.02em; }
+  section { padding-top: 48px; }
+  .head { text-align: center; }
+  .intro { margin: 10px auto 0; color: var(--ink-soft); max-width: 56ch; text-wrap: pretty; }
+  .sub { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: var(--sans); }
+
+  /* Hero, with the path as its centrepiece */
+  .hero { background: var(--hero); color: var(--on-navy); padding: 40px 0 32px; }
+  .hero .eyebrow { color: var(--steel); }
+  .hero h1 { margin-top: 12px; font-size: 44px; line-height: 1.04; }
+  .hero .lede { margin-top: 16px; color: var(--on-navy-soft); max-width: 44ch; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; padding: 0; list-style: none; font: 500 13px/1.4 var(--mono); color: var(--steel); }
+  .facts li { white-space: nowrap; }
+  .overview { margin-top: 28px; }
+  .ov-zone { fill: rgba(243, 241, 234, 0.04); stroke: var(--line-navy); }
+  .ov-path { fill: none; stroke: var(--steel); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 7; }
+  .ov-dot { fill: var(--steel); }
+  .ov-num { fill: var(--navy); font-weight: 700; font-size: 14px; }
+  .ov-stage { fill: var(--steel); font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+  .ov-name { fill: var(--on-navy); font-weight: 600; font-size: 17px; }
+  .overview.wide { display: none; }
+
+  /* Before you start */
+  .before { display: grid; gap: 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 22px 20px; }
+  .before .must p { margin-top: 8px; }
+  .before .must .small { color: var(--ink-soft); font-size: 15px; }
+  .quiet { padding: 0; list-style: none; display: grid; gap: 12px; }
+  .quiet b { font-weight: 600; }
+  .quiet span { color: var(--ink-soft); }
+
+  /* The five-step loop */
+  .split { margin-top: 24px; display: grid; gap: 24px; }
+  .figure { background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 16px 8px; }
+  .lp-ring { fill: none; stroke: var(--diagram); stroke-width: 1.5; }
+  .lp-arrow { fill: var(--diagram); }
+  .lp-pill { fill: var(--paper); stroke: var(--slate); stroke-width: 1.5; }
+  .lp-text { fill: var(--ink); font-weight: 600; font-size: 13px; }
+  .lp-pill.on { fill: var(--core); stroke: var(--core); }
+  .lp-text.on { fill: var(--on-navy); }
+  .figure svg { max-width: 300px; margin: 0 auto; }
+  .lp-centre { fill: var(--ink); font-family: var(--serif); font-size: 20px; }
+  .lp-sub { fill: var(--ink-soft); font-size: 13px; }
+  ol.steps { list-style: none; padding: 0; }
+  ol.steps li { padding-left: 16px; border-left: 2px solid var(--rule); }
+  ol.steps li + li { margin-top: 12px; }
+  .note { text-wrap: pretty; margin-top: 20px; padding: 14px 16px; background: var(--paper-2); border-radius: 12px; color: var(--ink); }
+
+  /* Stages and parts */
+  .stages { margin-top: 28px; display: grid; gap: 36px; }
+  .stage .eyebrow { color: var(--slate); }
+  .stage h3.sub { margin-top: 4px; }
+  ol.trail { list-style: none; padding: 0; margin-top: 18px; position: relative; }
+  ol.trail::before { content: ""; position: absolute; left: 17px; top: 20px; bottom: 20px; border-left: 2px dashed var(--diagram); }
+  .stop { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+  .stop + .stop { margin-top: 20px; }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: var(--dot); color: var(--dot-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; position: relative; }
+  .stop .eyebrow { line-height: 36px; color: var(--ink-soft); }
+  .stop p:not(.eyebrow) { margin-top: 4px; color: var(--ink-soft); }
+
+  /* What you'll have: the payoff band */
+  .payoff { margin-top: 56px; background: var(--hero); color: var(--on-navy); padding: 48px 0 44px; }
+  .payoff h2 { color: var(--on-navy); }
+  .payoff .intro { color: var(--on-navy-soft); }
+  ul.results { list-style: none; padding: 0; margin-top: 28px; display: grid; gap: 18px; }
+  ul.results li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; font: 19px/1.3 var(--serif); }
+  ul.results .n { width: 26px; height: 26px; margin-top: 2px; border-radius: 50%; background: var(--steel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23171F2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat; }
+  .fine { margin: 28px auto 0; max-width: 60ch; text-align: center; color: var(--on-navy-soft); font-size: 15px; text-wrap: balance; }
+
+  /* What comes with it */
+  .group { margin-top: 32px; text-align: center; }
+  .teams { margin-top: 24px; padding: 0; list-style: none; display: grid; gap: 24px; text-align: left; }
+  .teams li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .orb-box { width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; }
+  .orb { width: calc(var(--s) * 0.8); height: calc(var(--s) * 0.8); border-radius: 50%; background: var(--mist); border: 1.5px solid var(--slate); color: var(--slate); display: flex; align-items: center; justify-content: center; font: 26px/1 var(--serif); }
+  .orb.lead { background: var(--core); border-color: var(--core); color: var(--on-navy); }
+  .teams h4 { margin-top: 0; }
+  .teams p { margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+  .kits { margin-top: 20px; padding: 0; list-style: none; display: grid; gap: 12px; text-align: left; }
+  .kits li { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
+  .kits p:not(.eyebrow) { margin-top: 6px; color: var(--ink-soft); font-size: 15px; }
+  .group .note { text-align: left; max-width: 56ch; text-wrap: pretty; margin-left: auto; margin-right: auto; }
+
+  /* Things to say */
+  .says { margin-top: 24px; padding: 0; list-style: none; display: grid; gap: 20px; }
+  .bubble { display: block; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--ink); border-left: 3px solid var(--steel); padding-left: 14px; }
+  .says p { margin-top: 6px; padding-left: 17px; color: var(--ink-soft); }
+
+  footer { margin-top: 56px; padding: 22px 0 36px; text-align: center; }
+  footer .wrap { padding-top: 22px; border-top: 1px solid var(--rule); }
+
+  /* Laptop and desktop: most people set this up on their computer */
+  @media (min-width: 900px) {
+    body { font-size: 17px; }
+    .wrap { max-width: 80rem; padding: 0 48px; }
+    section { padding-top: 72px; }
+    h2 { font-size: 36px; }
+    .hero { padding: 64px 0 56px; }
+    .hero h1 { font-size: 64px; }
+    .hero .lede { font-size: 19px; }
+    .overview { margin-top: 40px; }
+    .overview.wide { display: block; max-width: 860px; }
+    .overview.tall { display: none; }
+    .first { padding-top: 40px; }
+    .before { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 28px 32px; }
+    .quiet { gap: 14px; padding-left: 40px; border-left: 1px solid var(--rule); }
+    .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-top: 32px; }
+    .figure { padding: 24px; }
+    .stages { max-width: 62rem; margin: 40px auto 0; gap: 40px; }
+    .stage { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 20px; }
+    .stage h3.sub { grid-column: 2; margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+    .stage ol.trail { grid-column: 1 / -1; }
+    .stop { gap: 20px; }
+    .stop > div { display: grid; grid-template-columns: 15rem minmax(0, 60ch); grid-template-areas: "name desc" "time desc"; column-gap: 32px; align-items: start; }
+    .stop h4 { grid-area: name; line-height: 36px; }
+    .stop .eyebrow { grid-area: time; line-height: 1.4; }
+    .stop p:not(.eyebrow) { grid-area: desc; margin-top: 0; padding-top: 6px; }
+    .payoff { margin-top: 72px; padding: 64px 0 56px; }
+    ul.results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 40px; }
+    ul.results li { font-size: 21px; }
+    .group { margin-top: 44px; }
+    .teams { max-width: 46rem; margin-left: auto; margin-right: auto; gap: 28px; }
+    .teams li { grid-template-columns: 96px minmax(0, 1fr); gap: 22px; }
+    .orb-box { width: 96px; height: 96px; }
+    .orb { width: var(--s); height: var(--s); font-size: 30px; }
+    .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .says { max-width: 46rem; margin-left: auto; margin-right: auto; }
+  }
+  @media (min-width: 1250px) {
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+    .overview { margin-top: 0; }
+    ul.results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .teams { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; }
+    .says { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+    <p class="eyebrow">Jonah’s Claude Stack</p>
+    <h1>Your Claude setup map</h1>
+    <p class="lede">Nine short parts that turn Claude into an assistant that knows your work, uses your apps and checks with you before it touches anything.</p>
+    <ul class="facts" aria-label="Quick facts">
+      <li>9 parts</li>
+      <li>About 2 hours</li>
+      <li>Pause any time</li>
+    </ul>
+    </div>
+    <svg class="overview wide" viewBox="0 0 740 250" role="img" aria-labelledby="ov-title">
+      <title id="ov-title">The nine parts on one path. Your base: 0 getting to know you, 1 the office, 2 the handbook. Your tools: 3 the tools, 4 the how-tos, 5 the team. Keep it safe: 6 the checks, 7 everyday chats, 8 the weekly checkup.</title>
+      <rect class="ov-zone" x="0" y="34" width="236" height="210" rx="22"/>
+      <text class="ov-stage" x="20" y="18">Your base</text>
+      <rect class="ov-zone" x="252" y="34" width="236" height="210" rx="22"/>
+      <text class="ov-stage" x="272" y="18">Your tools</text>
+      <rect class="ov-zone" x="504" y="34" width="236" height="210" rx="22"/>
+      <text class="ov-stage" x="524" y="18">Keep it safe</text>
+      <path class="ov-path" d="M30 84 V196 Q30 230 64 230 H214 Q244 230 244 200 V76 C244 50 282 46 282 70 V196 Q282 230 316 230 H466 Q496 230 496 200 V76 C496 50 534 46 534 70 V196"/>
+      <circle class="ov-dot" cx="30" cy="84" r="17"/><text class="ov-num" x="30" y="89" text-anchor="middle">0</text><text class="ov-name" x="60" y="90">Getting to know you</text>
+      <circle class="ov-dot" cx="30" cy="140" r="17"/><text class="ov-num" x="30" y="145" text-anchor="middle">1</text><text class="ov-name" x="60" y="146">The office</text>
+      <circle class="ov-dot" cx="30" cy="196" r="17"/><text class="ov-num" x="30" y="201" text-anchor="middle">2</text><text class="ov-name" x="60" y="202">The handbook</text>
+      <circle class="ov-dot" cx="282" cy="84" r="17"/><text class="ov-num" x="282" y="89" text-anchor="middle">3</text><text class="ov-name" x="312" y="90">The tools</text>
+      <circle class="ov-dot" cx="282" cy="140" r="17"/><text class="ov-num" x="282" y="145" text-anchor="middle">4</text><text class="ov-name" x="312" y="146">The how-tos</text>
+      <circle class="ov-dot" cx="282" cy="196" r="17"/><text class="ov-num" x="282" y="201" text-anchor="middle">5</text><text class="ov-name" x="312" y="202">The team</text>
+      <circle class="ov-dot" cx="534" cy="84" r="17"/><text class="ov-num" x="534" y="89" text-anchor="middle">6</text><text class="ov-name" x="564" y="90">The checks</text>
+      <circle class="ov-dot" cx="534" cy="140" r="17"/><text class="ov-num" x="534" y="145" text-anchor="middle">7</text><text class="ov-name" x="564" y="146">Everyday chats</text>
+      <circle class="ov-dot" cx="534" cy="196" r="17"/><text class="ov-num" x="534" y="201" text-anchor="middle">8</text><text class="ov-name" x="564" y="202">The weekly checkup</text>
+    </svg>
+    <svg class="overview tall" viewBox="0 0 300 512" role="img" aria-labelledby="ov-title-2">
+      <title id="ov-title-2">The nine parts on one path, in three stages: your base, your tools and keep it safe.</title>
+      <path class="ov-path" d="M22 52 V488"/>
+      <text class="ov-stage" x="52" y="16">Your base</text>
+      <circle class="ov-dot" cx="22" cy="52" r="16"/><text class="ov-num" x="22" y="57" text-anchor="middle">0</text><text class="ov-name" x="52" y="58">Getting to know you</text>
+      <circle class="ov-dot" cx="22" cy="98" r="16"/><text class="ov-num" x="22" y="103" text-anchor="middle">1</text><text class="ov-name" x="52" y="104">The office</text>
+      <circle class="ov-dot" cx="22" cy="144" r="16"/><text class="ov-num" x="22" y="149" text-anchor="middle">2</text><text class="ov-name" x="52" y="150">The handbook</text>
+      <text class="ov-stage" x="52" y="188">Your tools</text>
+      <circle class="ov-dot" cx="22" cy="224" r="16"/><text class="ov-num" x="22" y="229" text-anchor="middle">3</text><text class="ov-name" x="52" y="230">The tools</text>
+      <circle class="ov-dot" cx="22" cy="270" r="16"/><text class="ov-num" x="22" y="275" text-anchor="middle">4</text><text class="ov-name" x="52" y="276">The how-tos</text>
+      <circle class="ov-dot" cx="22" cy="316" r="16"/><text class="ov-num" x="22" y="321" text-anchor="middle">5</text><text class="ov-name" x="52" y="322">The team</text>
+      <text class="ov-stage" x="52" y="360">Keep it safe</text>
+      <circle class="ov-dot" cx="22" cy="396" r="16"/><text class="ov-num" x="22" y="401" text-anchor="middle">6</text><text class="ov-name" x="52" y="402">The checks</text>
+      <circle class="ov-dot" cx="22" cy="442" r="16"/><text class="ov-num" x="22" y="447" text-anchor="middle">7</text><text class="ov-name" x="52" y="448">Everyday chats</text>
+      <circle class="ov-dot" cx="22" cy="488" r="16"/><text class="ov-num" x="22" y="493" text-anchor="middle">8</text><text class="ov-name" x="52" y="494">The weekly checkup</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+<section class="first" aria-labelledby="need">
+  <div class="wrap">
+  <div class="before">
+    <div class="must">
+      <h2 id="need" class="sub">Before you start</h2>
+      <p>You’ll need the <b>Claude desktop app on a paid plan</b>: Pro, Max, Team or Enterprise.</p>
+      <p class="small">The expert helpers that come with it use your plan’s allowance, so on Pro you’ll hit your limit sooner than on Max.</p>
+    </div>
+    <ul class="quiet">
+      <li><b>Your work computer.</b> <span>Windows or Mac, the one you use every day.</span></li>
+      <li><b>About 2 hours.</b> <span>In one go or a part at a time. Each app you connect adds a few minutes.</span></li>
+      <li><b>On Windows, an optional free add-on.</b> <span>It’s called Git, and it makes saving and loading notes easier. Claude installs it if you say yes.</span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section aria-labelledby="loop">
+  <div class="wrap">
+  <div class="head">
+    <h2 id="loop">How every change happens</h2>
+    <p class="intro">Claude never changes anything without you. Every change, in every part, goes through the same five steps.</p>
+  </div>
+  <div class="split">
+  <div class="figure">
+    <svg viewBox="22 0 256 226" role="img" aria-labelledby="lp-title">
+      <title id="lp-title">A loop of five steps: Claude explains the change, asks you, backs up the file, makes the change, then tests it, and starts again for the next change.</title>
+      <circle class="lp-ring" cx="150" cy="118" r="84"/>
+      <path class="lp-arrow" d="M-5 -5 L5 0 L-5 5 Z" transform="translate(199.4 50) rotate(36)"/>
+      <path class="lp-arrow" d="M-5 -5 L5 0 L-5 5 Z" transform="translate(229.9 144) rotate(108)"/>
+      <path class="lp-arrow" d="M-5 -5 L5 0 L-5 5 Z" transform="translate(150 202) rotate(180)"/>
+      <path class="lp-arrow" d="M-5 -5 L5 0 L-5 5 Z" transform="translate(70.1 144) rotate(252)"/>
+      <path class="lp-arrow" d="M-5 -5 L5 0 L-5 5 Z" transform="translate(100.6 50) rotate(324)"/>
+      <rect class="lp-pill" x="110" y="19" width="80" height="30" rx="15"/><text class="lp-text" x="150" y="39" text-anchor="middle">Explain</text>
+      <rect class="lp-pill on" x="190" y="77" width="80" height="30" rx="15"/><text class="lp-text on" x="230" y="97" text-anchor="middle">Ask you</text>
+      <rect class="lp-pill" x="159" y="171" width="80" height="30" rx="15"/><text class="lp-text" x="199" y="191" text-anchor="middle">Back up</text>
+      <rect class="lp-pill" x="61" y="171" width="80" height="30" rx="15"/><text class="lp-text" x="101" y="191" text-anchor="middle">Change</text>
+      <rect class="lp-pill" x="30" y="77" width="80" height="30" rx="15"/><text class="lp-text" x="70" y="97" text-anchor="middle">Test it</text>
+      <text class="lp-centre" x="150" y="134" text-anchor="middle">Nothing changes</text>
+      <text class="lp-sub" x="150" y="154" text-anchor="middle">until you say yes</text>
+    </svg>
+  </div>
+  <div>
+  <ol class="steps">
+    <li><span><b>Explain.</b> Claude tells you what it wants to change and why, in plain words.</span></li>
+    <li><span><b>Ask you.</b> Nothing happens until you say yes.</span></li>
+    <li><span><b>Back up.</b> It saves a copy of anything it’s about to edit.</span></li>
+    <li><span><b>Change.</b> It makes that one change, and only that one.</span></li>
+    <li><span><b>Test it.</b> It shows you the change works before moving on.</span></li>
+  </ol>
+  <p class="note">Every change goes in a log with how to undo it, so you can always go back.</p>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section aria-labelledby="parts">
+  <div class="wrap">
+  <div class="head">
+    <h2 id="parts">The nine parts</h2>
+    <p class="intro">Three stages. Stop after any part and pick it up later.</p>
+  </div>
+  <div class="stages">
+  <div class="stage">
+    <h3 class="sub">Your base</h3>
+    <ol class="trail">
+      <li class="stop"><span class="num" aria-hidden="true">0</span><div><p class="eyebrow">About 10 min</p><h4>Getting to know you</h4><p>Nine quick questions about your work and how you like to write.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">1</span><div><p class="eyebrow">About 20 min</p><h4>The office</h4><p>A folder for each project, each with a notes file Claude keeps up to date.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">2</span><div><p class="eyebrow">About 10 min</p><h4>The handbook</h4><p>Your house rules in one place, like “always ask before sending anything”.</p></div></li>
+    </ol>
+  </div>
+  <div class="stage">
+    <h3 class="sub">Your tools</h3>
+    <ol class="trail">
+      <li class="stop"><span class="num" aria-hidden="true">3</span><div><p class="eyebrow">About 5 min per app</p><h4>The tools</h4><p>Connect your calendar, email or files one at a time. If one won’t connect, skip it for later.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">4</span><div><p class="eyebrow">About 15 min</p><h4>The how-tos</h4><p>A writing checker tuned to how you sound, plus a saved recipe for each job you repeat.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">5</span><div><p class="eyebrow">About 15 min</p><h4>The team</h4><p>Pick the few expert helpers that fit your work and try each one on a real task.</p></div></li>
+    </ol>
+  </div>
+  <div class="stage">
+    <h3 class="sub">Keep it safe</h3>
+    <ol class="trail">
+      <li class="stop"><span class="num" aria-hidden="true">6</span><div><p class="eyebrow">About 15 min</p><h4>The checks</h4><p>Settings that make Claude ask first, then a test that your notes carry into a new chat.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">7</span><div><p class="eyebrow">About 15 min</p><h4>Everyday chats</h4><p>Your rules and apps in normal Claude chats, on the web and your phone.</p></div></li>
+      <li class="stop"><span class="num" aria-hidden="true">8</span><div><p class="eyebrow">About 10 min</p><h4>The weekly checkup</h4><p>A once-a-week look over everything that tells you what broke and changes nothing on its own.</p></div></li>
+    </ol>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="payoff" aria-labelledby="end">
+  <div class="wrap">
+  <div class="head">
+    <h2 id="end">What you’ll have at the end</h2>
+    <p class="intro">Something real from every part, all listed on a page Claude keeps for you.</p>
+  </div>
+  <ul class="results">
+    <li><span class="n" aria-hidden="true"></span><span>Claude knows your work and how you like to write.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>New chats that pick up where you left off, with nothing to paste.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>Your house rules, followed in every chat without reminding.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>Your everyday apps connected, so you stop copying and pasting.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>Writing that sounds like you, and repeat jobs done the same way.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>A short list of the helpers that fit your work.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>Proof that it all works, and Claude asking before it changes anything.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>Your rules and apps in everyday web and phone chats, if you want.</span></li>
+    <li><span class="n" aria-hidden="true"></span><span>A weekly checkup that catches small problems early.</span></li>
+  </ul>
+  <p class="fine">Along the way you also get a log of every change with how to undo it, a backup of every file Claude touched, and a “to try later” list for any app you skipped and an optional list of tools worth trying. If you want it, there’s a private online backup of your work too.</p>
+  </div>
+</section>
+
+<section aria-labelledby="box">
+  <div class="wrap">
+  <div class="head">
+    <h2 id="box">What comes with it</h2>
+    <p class="intro">You don’t build these. They come with the plugin, and the setup shows you which ones fit you.</p>
+  </div>
+
+  <div class="group">
+    <h3 class="sub">72 expert helpers, in nine teams</h3>
+    <ul class="teams">
+      <li><div class="orb-box"><span class="orb lead" style="--s:96px">14</span></div><div><h4>Design &amp; Visuals</h4><p>Art director, brand graphics, page and app layout, motion, slide decks, AI photos, charts, print files and a design critic.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:90px">11</span></div><div><h4>Copy &amp; Marketing</h4><p>Copywriter, hook writer, brand strategist, email, texting rules, content plans, DM replies, finding clients and showing your proof.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:83px">9</span></div><div><h4>Business</h4><p>Business coach, operations, written step-by-step processes, automations, a team lead and a PC helper.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:78px">8</span></div><div><h4>Websites &amp; Search</h4><p>Web developer, back end, search rankings, local search, page speed, accessibility and site rescue.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:68px">6</span></div><div><h4>Video &amp; Social</h4><p>Short video editor, Reels and Shorts know-how, keeping viewers watching, podcast clips, trends and your numbers.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:62px">5</span></div><div><h4>Checks</h4><p>Fact checker, quality checker, a blind critic, a final reality check and youth sport safety.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:78px">8</span></div><div><h4>Offers &amp; Growth</h4><p>What to sell, the path to a yes, sales talks, launches and courses.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:68px">6</span></div><div><h4>AI for Your Business</h4><p>Choosing tools, finding what to automate, teaching it, Google Sheets helpers and a tidy inbox.</p></div></li>
+      <li><div class="orb-box"><span class="orb" style="--s:62px">5</span></div><div><h4>Money &amp; Delivery</h4><p>Checks your numbers, Canadian tax basics, sizing a job and keeping clients happy.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3 class="sub">24 skills, by job</h3>
+    <p class="intro">Skills are saved know-how. Claude and the helpers reach for the right one by themselves.</p>
+    <ul class="kits">
+      <li><h4>Getting set up</h4><p>The setup guide that walks you through this map, and helps fix things later if they break.</p></li>
+      <li><h4>Writing</h4><p>A checker that makes anything you send read like a real person wrote it, and a scorer for first lines.</p></li>
+      <li><h4>Getting work done</h4><p>A wrap-up that saves your notes, a picker for the right helper, an idea room and video transcripts.</p></li>
+      <li><h4>Design rules</h4><p>Craft rules for pages, apps, motion and Canva, plus rules for iPhone, iPad and Mac apps, based on Apple’s Human Interface Guidelines.</p></li>
+      <li><h4>The expert panel</h4><p>Seven playbooks on offers, copy, funnels, video, pricing and running a business, and a way to ask several at once.</p></li>
+      <li><h4>Safety guards</h4><p>Small programs that stop common mistakes. They stay off until you turn them on.</p></li>
+    </ul>
+    <p class="note">Plus a notes loader that runs by itself. When you open a new chat in a project folder, it reads that project’s latest notes so Claude knows where you left off. It only reads, and never changes anything.</p>
+  </div>
+  </div>
+</section>
+
+<section aria-labelledby="tips">
+  <div class="wrap">
+  <div class="head">
+    <h2 id="tips">Handy things to say</h2>
+  </div>
+  <ul class="says">
+    <li><q class="bubble">Show me the map</q><p>Brings this page back.</p></li>
+    <li><q class="bubble">Carry on</q><p>Picks up where you stopped, even days later.</p></li>
+    <li><q class="bubble">Skip this one</q><p>Moves past anything that won’t work here, with a note so you can come back to it.</p></li>
+  </ul>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p class="eyebrow">Jonah’s Claude Stack · made by Jonah at builtbyjonah.ca</p>
+  </div>
+</footer>
+</body>
+</html>

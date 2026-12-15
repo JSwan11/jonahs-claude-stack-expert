@@ -1,0 +1,16 @@
+extends: existence
+message: "Over-explaining ('%s') -- you already said it. Delete the restatement and keep the first version."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - 'in other words'
+  - 'that is to say'
+  - 'to put (it|this|that) (simply|another way|differently|plainly)'
+  - 'put (simply|differently|another way)'
+  - 'simply put'
+  - 'what (this|that) (really )?means is'
+  - 'let me (break|spell) (this|it|that) (down|out)'
+  - 'to (break|spell) (this|it|that) (down|out)'
+  - 'in (simple|plain|layman.s) terms'
+  - 'as (I|we) (mentioned|said|noted) (above|earlier|before)'

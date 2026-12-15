@@ -1,0 +1,10 @@
+extends: existence
+message: "Chat-window artifact '%s' -- delete it before this ships."
+level: error
+ignorecase: false
+tokens:
+  - contentReference
+  - oaicite
+  - turn0search[0-9]
+  - grok_render_citation_card_json
+  - "[[]cite: [0-9]+[]]"

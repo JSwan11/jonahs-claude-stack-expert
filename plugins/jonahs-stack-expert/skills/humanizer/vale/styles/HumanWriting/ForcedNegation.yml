@@ -1,0 +1,13 @@
+# Vale note: YAML double-quoted scalars reject backslash escapes. Use [.] or [?] instead.
+extends: existence
+message: "Forced negation ('%s') -- dismiss-then-reframe is an AI tell. Just say the real point."
+level: warning
+ignorecase: true
+tokens:
+  - "(it.s|it is|this is|that.s|that is) not (just )?(about )?[a-z ]+[.] (it.s|it is|this is|that.s|that is)"
+  - "(isn.t|is not|wasn.t|was not) (just )?(a |an |the )?[a-z]+[.] (it.s|it is|it was)"
+  - "you don.t have an? [a-z ]+ problem[.,;] you have an? [a-z ]+ problem"
+  - "stop [a-z]+ing [a-z ]+[.] start [a-z]+ing"
+  - "not [a-z]+( [a-z]+)?[.] not [a-z]+( [a-z]+)?[.] (just|but|only) "
+  - "more than just an? (?!few|couple|little|bit|lot)"
+  - "it.s less about [a-z ]+ and more about"

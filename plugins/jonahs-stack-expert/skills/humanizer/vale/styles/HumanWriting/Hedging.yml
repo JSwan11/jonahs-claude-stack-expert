@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is hedging. Lead with the answer."
+level: suggestion
+ignorecase: true
+tokens:
+  - it seems that
+  - it appears that
+  - arguably
+  - one could argue
+  - in order to

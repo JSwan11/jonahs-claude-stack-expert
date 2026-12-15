@@ -1,0 +1,14 @@
+{
+  "name": "jonahs-claude-stack-expert",
+  "owner": {
+    "name": "Jonah"
+  },
+  "description": "Jonah's Claude Stack, expert edition: 72 expert helpers, 24 skills, seven expert playbooks, opt-in safety guards and the guides that show how a job runs from request to finished piece.",
+  "plugins": [
+    {
+      "name": "jonahs-stack-expert",
+      "source": "./plugins/jonahs-stack-expert",
+      "description": "Jonah's Claude Stack, expert edition: 72 expert helpers, 24 skills, seven expert playbooks, opt-in safety guards and the guides that show how a job runs from request to finished piece."
+    }
+  ]
+}

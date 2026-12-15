@@ -1,0 +1,8 @@
+extends: existence
+message: "Purple prose ('%s') -- forcing an emotion the writing hasn't earned. Cut it or show the real detail."
+level: warning
+ignorecase: true
+tokens:
+  - "quietly (building|changing|falling apart|working|growing|shifting|becoming|reshaping|transforming|winning|disappearing|dying|killing|thriving|evolving|confident|powerful|radical|brilliant|devastating)"
+  - silently (building|changing|falling|working|growing)
+  - "(a|the) (quiet|silent) (revolution|shift|truth)"

@@ -1,0 +1,10 @@
+# Tokens end on a lookahead because Vale wraps tokens in word boundaries. Case-sensitive on purpose.
+extends: existence
+message: "AI staccato ('%s') -- three matched fragments in a row. Write it as one normal sentence."
+level: warning
+ignorecase: false
+tokens:
+  - "(No|Not|More|Less|Zero) [A-Za-z]+[.!] (No|Not|More|Less|Zero) [A-Za-z]+[.!] (No|Not|More|Less|Zero) [A-Za-z]+(?=[.!])"
+  - "[A-Z][a-z]+( (it|them|this|that|more|less))?[.!] [A-Z][a-z]+( (it|them|this|that|more|less))?[.!] [A-Z][a-z]+( (it|them|this|that|more|less))?(?=[.!])"
+  # Two-word sentences x3 ("Train hard. Eat well. Sleep more."), added after the 2026-10-07 audit.
+  - "[A-Z][a-z]+ [a-z]+[.!] [A-Z][a-z]+ [a-z]+[.!] [A-Z][a-z]+ [a-z]+(?=[.!])"

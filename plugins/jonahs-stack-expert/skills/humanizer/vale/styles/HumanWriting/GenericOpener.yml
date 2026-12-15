@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is a generic opener. Lead with the point -- the first line decides whether the rest is read."
+level: error
+ignorecase: true
+tokens:
+  - 'I hope (this (email|message) finds you well|you.re doing well|all is well)'
+  - 'Just (checking in|wanted to reach out|following up to see)'
+  - 'I wanted to (reach out|touch base)'
+  - 'I am reaching out (to|because)'
+  - 'Hope you.re having a great'

@@ -1,0 +1,8 @@
+# Emoji are not words, so nonword: true stops Vale wrapping them in word boundaries.
+extends: existence
+message: "Emoji overuse ('%s') -- three in a row, or four in one short block. Keep one or two where a person would put them, or none."
+level: error
+nonword: true
+tokens:
+  - '(?:[\x{1F300}-\x{1FAFF}\x{2728}\x{2B50}\x{2764}\x{26A1}]\x{FE0F}?\s?){3,}'
+  - '(?:[\x{1F300}-\x{1FAFF}\x{2728}\x{2B50}\x{2764}\x{26A1}][^\x{1F300}-\x{1FAFF}\x{2728}\x{2B50}\x{2764}\x{26A1}\n]{0,60}){4,}'

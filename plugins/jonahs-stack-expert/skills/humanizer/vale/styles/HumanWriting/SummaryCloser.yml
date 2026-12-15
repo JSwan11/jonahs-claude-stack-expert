@@ -1,0 +1,7 @@
+extends: existence
+message: "Summary closer ('%s') -- the post already made its point. End on the last real detail instead of restating it."
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=^|[.!?"] )(In short|In summary|In conclusion|In a nutshell|To sum (it )?up|To summarize|To wrap (it|this) up|All in all|Overall|Ultimately|Bottom line|The bottom line|The takeaway|Key takeaway|Long story short|The short version)[,:]'

@@ -1,0 +1,16 @@
+extends: existence
+message: "Sensationalizing ('%s') -- the claim is bigger than the idea. Say what it actually does."
+level: warning
+ignorecase: true
+tokens:
+  - "fundamentally (change|changes|reshape|reshapes|transform|transforms|rethink)"
+  - "everything you (thought you )?knew about"
+  - "the only [a-z ]+ you.ll ever need"
+  - "paradigm shift"
+  - "(this|that|it) changes everything"
+  - "game[- ]?changer"
+  - "(will|is going to) change (the way|how) you (think|see|look)"
+  - "(change|changes|changed) [a-z ]* forever"
+  - "revolutioni[sz]e"
+  - "like never before"
+  - "(take|takes|taking) [a-z ]+ to the next level"

@@ -1,0 +1,17 @@
+{
+  "description": "Loads the top entry of the project's PROGRESS.md into every new chat, so nobody has to re-explain where the work left off. Read-only and fast.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/load-progress.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

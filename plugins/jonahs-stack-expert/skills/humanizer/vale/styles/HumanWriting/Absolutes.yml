@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' claims completeness. Say what was actually checked, or drop the word."
+level: warning
+ignorecase: true
+tokens:
+  - fully tested
+  - all files
+  - everything is
+  - completely verified
+  - guaranteed

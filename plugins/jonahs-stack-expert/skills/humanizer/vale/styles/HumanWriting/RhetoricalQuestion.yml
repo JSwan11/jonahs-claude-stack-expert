@@ -1,0 +1,15 @@
+# Narrow on purpose: a plain question to the reader is not flagged.
+extends: existence
+message: "Rhetorical question ('%s') -- asked only so the writer can answer it. State the point."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - 'sound familiar\?'
+  - 'what if I told you'
+  - 'have you ever (wondered|noticed|felt|asked yourself)'
+  - 'ever (wondered|wonder) (why|how|what)'
+  - 'isn''t it time (to|you|we)'
+  - '(?<![a-z] )the (result|best part|catch|problem|difference|worst part|good news|bad news|kicker|reason)\?'
+  - '(so )?(why|what) (does|is) (this|that|it) (matter|important|so important|mean)\?'
+  - '\?[^?\n]{1,100}\?[^?\n]{1,100}\?'

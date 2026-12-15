@@ -1,0 +1,9 @@
+# Vale note: YAML double-quoted scalars reject backslash escapes. Use [.] or [?] instead.
+extends: existence
+message: "Antithesis formula -- the classic AI tell. Say the thing plainly instead."
+level: warning
+ignorecase: true
+tokens:
+  - "(it.s|it is) not (just )?about [a-z ]+, (it.s|it is) about"
+  - "(isn.t|is not) (just )?(a |an |the )?[a-z]+, (it.s|it is)"
+  - "(this isn.t|this is not) [a-z]+[.] this is"
