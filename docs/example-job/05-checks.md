@@ -110,7 +110,7 @@ earlier answers or effort. The page's screenshot kept the same name every time, 
 VERDICT: reference still wins.
 THE ONE BIGGEST GAP: the chair page has no photo block, so the visitor sees only text on the first screen and the "two photos" ask has nothing visual behind it. The bike page puts a captioned [Photo] placeholder (buckled wheel, then the same wheel true again) straight under the first button, and nothing like it appears anywhere on the chair page. On the chair page the long "Why the glue keeps letting go" explainer comes before the "What we fix" list and the steps, so the how-it-works steps sit about a screen and a half below the first button.
 WHAT THE REFERENCE DOES THAT WE DO NOT: it shows the result in a before-and-after photo placed directly under the button and keeps the page to three short blocks (what we do, how it works, button), where the chair page puts more reading between the visitor and the second button.
-WHAT I INSPECTED: D:/.../mockups/chair-page-phone.png against D:/.../mockups/quay-street-phone.png (images only, phone width; read the copy as shown, no HTML opened).
+WHAT I INSPECTED: mockups/chair-page-phone.png against mockups/quay-street-phone.png (images only, phone width; read the copy as shown, no HTML opened).
 ```
 
 The fix: Dana sent a before and after pair from an old job, and it went under the button with a short caption. The
@@ -122,7 +122,7 @@ caption went through a fresh fact check of its own (`CLEARED`, against fact F16)
 1. VERDICT: reference still wins.
 2. THE ONE BIGGEST GAP: the chair page's first screen is longer and slower than the bike page's: the headline runs three lines and ends on a question ("...still won't let guests sit on it?"), and the screen below the button spends about two-thirds of a phone's height on explanation (a "Why the glue keeps letting go" section, a four-item "What we fix" list, a "We don't do full upholstery" disclaimer, a "What if it isn't worth fixing?" block) before the visitor reaches the button a second time. The page asks for two photos, but it never says how to take them or where they go. That makes it a long read before a small ask.
 3. WHAT THE REFERENCE DOES THAT WE DO NOT: the bike page gives one instruction in the headline ("Book it in for tomorrow"), then a single short offer line, one button and a four-line list, so every section is short and the button comes back on screen quickly, while the chair page stacks four sections and long paragraphs between the first button and the second.
-4. WHAT I INSPECTED: D:/.../mockups/chair-page-phone.png (artifact) against D:/.../mockups/quay-street-phone.png (bar), both read as images; no other files opened.
+4. WHAT I INSPECTED: mockups/chair-page-phone.png (artifact) against mockups/quay-street-phone.png (bar), both read as images; no other files opened.
 ```
 
 Two rounds were the plan. A third is a decision, so `team-lead` asked Dana, and she said yes. The fix: "How it works"
@@ -135,7 +135,7 @@ again.
 1. VERDICT: reference still wins.
 2. THE ONE BIGGEST GAP: the hero headline is a 15-word question ("Glued that chair twice and still won't let guests sit on it?") that makes the visitor decode a problem before reaching the action, and the sentence under it ("Send two photos. Dana looks at every one herself and tells you if the chair's worth fixing, before you load it into the car.") spends its words on reassurance rather than naming the single thing to do and what they get back.
 3. WHAT THE REFERENCE DOES THAT WE DO NOT: its headline states the offer in one plain line ("Book it in for tomorrow"), and the page then stops at a short list, a single "how it works" and a repeat button, so the first screen alone tells a stranger what to do next, while ours piles on the glue explainer, the "not worth fixing" section and the "no upholstery" disclaimer between the visitor and the second photo prompt.
-4. WHAT I INSPECTED: D:/.../mockups/chair-page-phone.png (artifact) against D:/.../mockups/quay-street-phone.png (bar), viewed as phone screenshots only.
+4. WHAT I INSPECTED: mockups/chair-page-phone.png (artifact) against mockups/quay-street-phone.png (bar), viewed as phone screenshots only.
 ```
 
 (The full file paths in the last line of each answer are shortened here.)

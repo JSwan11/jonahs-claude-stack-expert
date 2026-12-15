@@ -7,6 +7,7 @@ PowerShell copies run only where powershell or pwsh exists; elsewhere those test
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -370,6 +371,53 @@ class TestHooksJson(unittest.TestCase):
         self.assertEqual(len(cmds), 1)
         self.assertIn("${CLAUDE_PLUGIN_ROOT}/hooks/load-progress.sh", cmds[0])
         self.assertTrue(HOOK_SH.is_file())
+
+
+class TestRepoHousekeeping(unittest.TestCase):
+    """Keeps the README, the changelog and the plugin in step with each other."""
+
+    def test_version_matches_changelog(self):
+        meta = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        top = re.search(r"^## (\d+\.\d+\.\d+) ", log, re.M)
+        self.assertIsNotNone(top, "CHANGELOG.md has no '## x.y.z' entry")
+        self.assertEqual(meta.get("version"), top.group(1))
+
+    def test_readme_counts_match_the_folders(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        agents = len(list((PLUGIN / "agents").glob("*.md")))
+        skills = len([d for d in (PLUGIN / "skills").iterdir() if (d / "SKILL.md").is_file()])
+        for n in re.findall(r"(\d+) expert helpers", readme):
+            self.assertEqual(int(n), agents, "helper count in README")
+        for n in re.findall(r"\*\*(\d+) skills", readme):
+            self.assertEqual(int(n), skills, "skill count in README")
+
+    def test_relative_links_resolve(self):
+        broken = []
+        for md in ROOT.rglob("*.md"):
+            if ".claude" in md.parts or ".git" in md.parts:
+                continue
+            text = md.read_text(encoding="utf-8")
+            text = re.sub(r"```.*?```", "", text, flags=re.S)
+            for target in re.findall(r"\]\(([^)\s]+)\)", text):
+                if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                    continue
+                path = (md.parent / target.split("#")[0]).resolve()
+                if not path.exists():
+                    broken.append(f"{md.relative_to(ROOT)} -> {target}")
+        self.assertEqual(broken, [])
+
+    def test_learning_loop_ships_with_the_plugin(self):
+        learning = PLUGIN / "skills" / "wrap-up" / "references" / "LEARNING.md"
+        self.assertTrue(learning.is_file())
+        self.assertIn("references/LEARNING.md", (PLUGIN / "skills" / "wrap-up" / "SKILL.md").read_text(encoding="utf-8"))
+        setup = (PLUGIN / "skills" / "setup-expert" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("trial until", setup)
+
+    def test_installed_files_dont_point_at_repo_only_docs(self):
+        hits = [str(p.relative_to(ROOT)) for p in PLUGIN.rglob("*.md")
+                if re.search(r"repo's (docs/|LEARNING-LOOP)", p.read_text(encoding="utf-8"))]
+        self.assertEqual(hits, [])
 
 
 if __name__ == "__main__":

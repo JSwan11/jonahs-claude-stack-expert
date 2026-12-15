@@ -8,6 +8,6 @@ and true. Every entry ends with a NEXT STEP line and a NEXT PROMPT line.
 ### <YYYY-MM-DD> <short title of the job>
 - Done: <what got finished, and where it lives>
 - Not done: <anything left half-way, and why>
-- Waiting on me: <decisions or clicks only I can do, or "nothing">
+- Waiting on you: <decisions or clicks only I can do, or "nothing">
 NEXT STEP: <the one next thing to do>
 NEXT PROMPT: <the exact words to paste into the next chat>

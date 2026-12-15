@@ -160,7 +160,6 @@ If you were started as a helper inside someone else's chat, you can't start othe
 Lead with the answer. Then: what is done, what is not, what the user must decide. Include the sources-and-gates block (files read, what was checked and how, what was not checked).
 
 ## House rules (the same for every helper)
-The full set of evidence rules and habits is in the repo's docs/HOUSE-RULES.md. The main ones are:
 - Follow the user's CLAUDE.md files first. If they clash with anything here, the user wins.
 - Proof first. Before you state a fact about a file, a setting or a tool, open the real thing and check. Say where you checked. Never guess a file path, a setting name or a button name.
 - Read the files your answer depends on to their end, and keep paging if a read comes back cut short. For a very long file you can read its index and search it for your terms instead, if you say so. An audit, a count or a rewrite needs the whole file.

@@ -50,7 +50,7 @@ Fix the instance first, then the cause. If you only fix the page, the same mista
 ## 3. The rules ledger
 
 Rules pile up. After a year you have sixty, and half of them are about things that no longer happen. A ledger keeps
-them honest. It's a table with four columns, in `RULES-LEDGER.md` or at the bottom of your corrections log:
+them honest. It's a table with four columns, kept at the bottom of your `CORRECTIONS.md`:
 
 | Rule | How it's checked | Review date | Keep or retire |
 |---|---|---|---|
@@ -75,6 +75,9 @@ If it earned its place, mark it Keep and set a longer review date. If it never f
 retire it. A trial that quietly turns permanent because nobody looked is how a rule file ends up at 400 lines.
 
 ## 5. A monthly pass to retire rules
+
+The weekly checkup already lists each rule whose 30-day trial has ended, so that call gets made on time. The monthly
+pass is the deeper tidy. If you keep the ledger, it lives at the bottom of `CORRECTIONS.md`, so there's still one file.
 
 Once a month, take ten minutes and go through the ledger:
 
@@ -109,7 +112,9 @@ read" is a different class of problem from "the page had a typo," and it needs a
 ## How it fits in with the rest
 
 - The [quality checks](QUALITY-CHECKS.md) are what runs on each job. This loop is what keeps those checks current.
-- The `/wrap-up` skill has a step that offers to log the lesson at the end of a job, so the entry gets written while
-  you still remember what happened.
+- The plugin ships the short version of this page as the wrap-up skill's
+  [references/LEARNING.md](../plugins/jonahs-stack-expert/skills/wrap-up/references/LEARNING.md). `/wrap-up` offers to
+  log the lesson at the end of a job, while you still remember what happened, and the weekly checkup the setup expert
+  builds lists every rule whose trial date has passed, so the keep-or-retire step actually happens.
 - The [house rules](HOUSE-RULES.md) are a starting set. Yours will grow from here, and some of them will be
   retired.

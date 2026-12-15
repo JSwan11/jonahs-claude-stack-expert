@@ -199,10 +199,10 @@ fi
 ```
 
 It only sees commits made through Git on that computer, and anyone can skip it with `--no-verify`. It's a tripwire
-for habits, nothing stronger. The Vale writing checker mentioned in [the quality checks](../../../../../docs/QUALITY-CHECKS.md)
+for habits, nothing stronger. The Vale writing checker mentioned in [the quality checks](https://github.com/JSwan11/jonahs-claude-stack-expert/blob/main/docs/QUALITY-CHECKS.md)
 does the same job with proper rules, if you'd rather run that.
 
-**"A design brief needs a named bar."** The [quality checks](../../../../../docs/QUALITY-CHECKS.md) explain why a design
+**"A design brief needs a named bar."** The [quality checks](https://github.com/JSwan11/jonahs-claude-stack-expert/blob/main/docs/QUALITY-CHECKS.md) explain why a design
 job should name one real example to beat. A guard could enforce that: before a design helper starts, check the brief
 for a line that begins `Bar:` followed by a web address or a file, and stop with a one-line message if it's missing. It's
 a text check on the brief and nothing more, so it can't tell whether the example is a good one, only that you picked

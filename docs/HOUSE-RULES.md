@@ -4,7 +4,8 @@ Ten rules about evidence, plus a few habits. They're short on purpose. Each one 
 fine when it happens and costs you later: a number nobody counted, a check that passed because it never ran,
 a "done" nobody opened.
 
-Every helper in this stack follows them, and you can paste them into your own `CLAUDE.md` so your plain chats do
+The helpers' own files carry a shorter list of everyday habits (under "House rules" at the end of each one), and the
+checking helpers apply these ten. You can paste them into your own `CLAUDE.md` so your plain chats do
 too. The examples use Harbour & Pine, a made-up furniture repair shop run by Dana.
 
 ## The ten rules

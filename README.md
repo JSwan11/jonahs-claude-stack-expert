@@ -69,7 +69,7 @@ and turns on only the ones you pick. They catch mistakes; they aren't a security
 **The guides.**
 
 - [How a job runs](docs/HOW-A-JOB-RUNS.md) and [the quality checks](docs/QUALITY-CHECKS.md)
-- [House rules](docs/HOUSE-RULES.md): ten evidence rules and a few habits that every helper follows
+- [House rules](docs/HOUSE-RULES.md): ten evidence rules for checking work, which you can paste into your own `CLAUDE.md`. Each helper also carries a short list of everyday habits at the end of its file
 - [The learning loop](docs/LEARNING-LOOP.md): turn each missed mistake into a test or a rule, and retire rules that stop earning their place
 - [Scheduled jobs](docs/SCHEDULED-JOBS.md): a daily health check and five other look-only background jobs, with Windows, Mac and desktop app setup
 - [Tool scouting](docs/TOOL-SCOUTING.md): how to keep an inbox of saved links and decide on each one quickly
@@ -83,13 +83,28 @@ and turns on only the ones you pick. They catch mistakes; they aren't a security
 [passed on](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK-SKIPPED.md). To keep one of your own, see
 [tool scouting](docs/TOOL-SCOUTING.md).
 
-**Notes that carry over.** Each project keeps a short `PROGRESS.md`. A new chat reads the latest entry before you type
-anything, and `/wrap-up` writes the next one and proves it's saved.
+**Notes that carry over, and a loop that learns.** Claude starts every chat with a blank memory, so the stack keeps four
+plain files for it:
+
+| File | What it holds | When Claude reads it |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | Your account-wide rules | Every chat |
+| `<project>/CLAUDE.md` | That project's rules, on top of yours | Every chat in that project |
+| `<project>/PROGRESS.md` | Where the work stands, newest entry on top | The top entry, at the start of each chat |
+| `<project>/CORRECTIONS.md` | Every mistake that got through, and the rule or test that now stops it | When it's needed |
+
+`/wrap-up` writes the next `PROGRESS.md` entry and proves it's saved. When you correct Claude or a slip gets through, it
+offers to log it and add a one-line rule on a one-month trial. The weekly checkup lists rules whose trial has ended, and
+you keep or retire each one. The short version ships with the plugin as
+[LEARNING.md](plugins/jonahs-stack-expert/skills/wrap-up/references/LEARNING.md); the long one is
+[the learning loop](docs/LEARNING-LOOP.md).
 
 ## Install it
 
 You can read everything here without installing a thing. To use it, you need the
-[Claude desktop app](https://claude.com/download) on a paid plan.
+[Claude desktop app](https://claude.com/download) on a paid plan. On Windows, the notes that carry between chats also
+need Git for Windows (free), which the setup offers to install with your yes. The optional safety guards need
+Python 3.8 or newer, and `/guardrails` tells you if it's missing.
 
 1. Open the Claude app, click **Code**, and open a new folder for your Claude work.
 2. Paste this and press Enter:
@@ -99,6 +114,12 @@ Read SETUP.md from the GitHub repo JSwan11/jonahs-claude-stack-expert and follow
 ```
 
 Claude walks you through the rest and asks before every change. You sign in on GitHub's own page, never in the chat.
+That paste works whether the repo is private (you've accepted an invite) or public. Once it's public, this shorter one
+works too:
+
+```txt
+Read https://raw.githubusercontent.com/JSwan11/jonahs-claude-stack-expert/main/SETUP.md and follow it.
+```
 
 **Comfortable with a terminal?** Run:
 
@@ -109,8 +130,12 @@ claude plugin install jonahs-stack-expert@jonahs-claude-stack-expert
 
 Then start a new chat and type `/setup-expert Build my Claude setup. Start with Part 0.`
 
-If you already have the starter version, uninstall it first. This one includes all of it, and running both gives you
-two of everything.
+**Starter or Expert?** This edition includes everything in the starter,
+[Jonah's Claude Stack](https://github.com/JSwan11/jonahs-claude-stack), plus the extra helpers, the expert panel, the
+guards and the guides. The starter is smaller and easier to take in if you're new. Install one or the other, never
+both, or you'll get two copies of every helper. If you already have the starter, uninstall it first (`/plugin`, or
+`claude plugin uninstall jonahs-stack@jonahs-claude-stack` in a terminal). Your project folders and notes stay as they
+are.
 
 ## Good to know
 
@@ -118,7 +143,7 @@ two of everything.
 - It never asks for passwords or keys, and unwanted files get moved to a folder called `_old`, never deleted.
 - Every business and person in the examples is made up. There's no client work in this repo.
 - The years of experience in each helper are a role for Claude to play. The named methods and checks do the work.
-- To update, ask Claude to "update the jonahs-stack-expert plugin", then start a new chat.
+- To update, ask Claude to "update the jonahs-stack-expert plugin", then start a new chat. The [changelog](CHANGELOG.md) says what changed in each version.
 
 ## Credits and licence
 
