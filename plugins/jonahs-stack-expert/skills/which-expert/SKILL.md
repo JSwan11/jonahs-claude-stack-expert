@@ -60,7 +60,7 @@ The right order matters more than the number of experts. One good seat beats thr
 - What to build next, income and tough love: business-coach. Winning and keeping clients: client-acquisition-manager.
 - Showing off finished work: portfolio-proof-strategist, then client-journal-historian for the full record.
 - Messy files, too many lists, scattered notes: information-architect. Back-office workflows: operations-analyst.
-- Youth sport waivers, consent or sponsorship terms: youth-sport-compliance (it drafts and flags; a lawyer signs off).
+- Forms, waivers and agreements for community groups (consent, photo consent, volunteer and sponsorship terms): youth-sport-compliance (it drafts and flags; a lawyer signs off).
 - A process you'll repeat: sop-architect. Automating it: automation-engineer.
 - A new Claude skill: skill-architect. Checking the Claude setup for drift: setup-auditor. The computer itself (space, speed, backups): pc-helper.
 - Is this the best it can be? gauntlet-critic, against a named example to beat. A cold-eye design review: design-critic.

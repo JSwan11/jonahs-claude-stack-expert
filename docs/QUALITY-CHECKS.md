@@ -32,7 +32,7 @@ Most jobs need three or four of these. A typo needs one. Please don't run all tw
 | A spreadsheet that a decision rests on | `financial-model-reviewer` |
 | Marketing texts | `sms-compliance-specialist` |
 | Something going to a printer | `print-production-specialist` |
-| Forms and waivers for youth sport | `youth-sport-compliance`, then a lawyer |
+| Forms, waivers and agreements for community groups | `youth-sport-compliance`, then a lawyer |
 | A big choice that crosses price, people and delivery | the `expert-panel` skill |
 
 These helpers find problems and explain them. They don't replace a professional who signs their name to something.
@@ -87,7 +87,7 @@ Sometimes the answer comes back "ours wins", and that's allowed. The checker sti
 4. If the same problem survives three tries, everyone stops and looks at the brief.
 
 When something slips past every check and you're the one who finds it, fixing it is half the job. The other half
-is adding a check that would have caught it, so you never have to find that one again.
+is adding a check that would have caught it, so you never have to find that one again. The [learning loop](LEARNING-LOOP.md) shows how to log the lesson and keep your rules from piling up.
 
 ## Guards you can switch on
 

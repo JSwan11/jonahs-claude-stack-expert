@@ -3,6 +3,7 @@
   python usage_report.py                 the last 30 days
   python usage_report.py --days 7        the last week   (--days 0 for everything there is)
   python usage_report.py --json          the same numbers as JSON
+  python usage_report.py --compare       the last 7 days against the 7 before, and a warning if it jumped
 
 It reads the transcript files Claude Code keeps on this computer and prints counts only: never a message, a file name
 from inside a chat, or anything you typed. Claude Code deletes transcripts after 30 days unless cleanupPeriodDays says
@@ -35,9 +36,12 @@ def when(stamp):
         return None
 
 
-def collect(folder, days):
-    """{reply id: (project, "main" or "helpers", usage)}, the chats seen, and how many lines couldn't be read."""
-    since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days) if days else None
+def collect(folder, days, until_days=0):
+    """{reply id: (project, "main" or "helpers", usage)}, the chats seen, and how many lines couldn't be read.
+    Only replies from `days` ago up to `until_days` ago are counted (until_days=0 means up to now)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = now - datetime.timedelta(days=days) if days else None
+    until = now - datetime.timedelta(days=until_days) if until_days else None
     replies, chats, unreadable = {}, {"main": set(), "helpers": set()}, 0
     for project in sorted(p for p in folder.iterdir() if p.is_dir()):
         for file in sorted(project.rglob("*.jsonl")):
@@ -54,7 +58,9 @@ def collect(folder, days):
                     if not isinstance(usage, dict):
                         continue
                     stamp = when(row.get("timestamp"))
-                    if since and (stamp is None or stamp.tzinfo is None or stamp < since):
+                    if (since or until) and (stamp is None or stamp.tzinfo is None):
+                        continue
+                    if (since and stamp < since) or (until and stamp >= until):
                         continue
                     role = "helpers" if helper or row.get("isSidechain") else "main"
                     key = message.get("id") or row.get("requestId") or f"{file}:{number}"
@@ -104,13 +110,58 @@ def show(report, folder):
     print("Claude Code deletes transcripts after 30 days unless cleanupPeriodDays says otherwise.")
 
 
+def compare(folder, spike_at):
+    """This week's total against the week before it. Returns the numbers and whether this week is a spike."""
+    weeks = {}
+    for name, (days, until) in {"this_week": (7, 0), "last_week": (14, 7)}.items():
+        replies, chats, unreadable = collect(folder, days, until) if folder.is_dir() else ({}, {"main": (), "helpers": ()}, 0)
+        weeks[name] = add_up(replies, chats, unreadable, days)
+    now, before = weeks["this_week"]["total"]["total"], weeks["last_week"]["total"]["total"]
+    ratio = now / before if before else None
+    spike = bool(before and ratio >= spike_at)
+    projects = {}
+    for name, week in weeks.items():
+        for project, sides in week["projects"].items():
+            projects.setdefault(project, {"this_week": 0, "last_week": 0})[name] = sides["main"]["total"] + sides["helpers"]["total"]
+    return {"this_week": now, "last_week": before, "ratio": ratio, "spike_at": spike_at, "spike": spike,
+            "no_baseline": bool(now and not before), "projects": projects}
+
+
+def show_compare(result):
+    print(f"Tokens in the last 7 days: {result['this_week']:,}")
+    print(f"Tokens in the 7 days before: {result['last_week']:,}")
+    if result["ratio"] is not None:
+        print(f"This week is {result['ratio']:.1f}x last week.")
+    for project, row in sorted(result["projects"].items(), key=lambda p: -p[1]["this_week"]):
+        print(f"  {project[:40]:<40}{row['this_week']:>16,}{row['last_week']:>16,}")
+    if result["spike"]:
+        print(f"SPIKE: this week is at least {result['spike_at']:g}x last week. Check /usage and the biggest project above.")
+    elif result["no_baseline"]:
+        print("No baseline yet: nothing was counted the week before, so there's nothing to compare with.")
+    elif not result["this_week"]:
+        print("Nothing counted in the last 7 days.")
+    else:
+        print("No spike.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Token use from your local Claude Code transcripts. Counts only.")
     parser.add_argument("--days", type=int, default=30, help="how far back to look; 0 for everything (default 30)")
     parser.add_argument("--projects-dir", type=Path, default=None, help="where the transcripts are")
     parser.add_argument("--json", action="store_true", help="print JSON")
+    parser.add_argument("--compare", action="store_true",
+                        help="compare the last 7 days with the 7 before; exits 1 on a spike (ignores --days)")
+    parser.add_argument("--spike-at", type=float, default=2.0,
+                        help="with --compare, the multiple of last week that counts as a spike (default 2)")
     args = parser.parse_args()
     folder = args.projects_dir or config_dir() / "projects"
+    if args.compare:
+        result = compare(folder, args.spike_at)
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            show_compare(result)
+        return 1 if result["spike"] else 0
     replies, chats, unreadable = collect(folder, args.days) if folder.is_dir() else ({}, {"main": (), "helpers": ()}, 0)
     if not replies and not args.json:
         print(f"No chats found in {folder} for that period.")

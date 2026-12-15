@@ -1,10 +1,9 @@
 # How a reel gets made
 
 This page explains how a phone clip of someone talking becomes a short vertical video people watch to the end.
-I built my own system for it, and the order below is how it works.
+The order below is the method behind a good one.
 
-**The code isn't included in this repo.** You won't find the software, its settings or the numbers it works to.
-What you do get is the method and the helpers who know the craft, so you can follow the same order with whatever
+This repo holds the method and the helpers who know the craft, so you can follow the same order with whatever
 editing app you already use. The step-by-step version is in [procedures/short-video.md](procedures/short-video.md).
 
 The examples use Harbour & Pine, a made-up three-person furniture repair shop, and its owner, Dana.
@@ -121,6 +120,119 @@ Somebody plays it start to finish, on a phone, with the sound on, then again wit
 measurement and still be someone saying unrelated sentences. It takes a person watching to catch that.
 
 Then the owner says yes or asks for a change. You do the posting yourself, when you're happy.
+
+## Checking a render
+
+Step 9 says "check the finished file." Here's how, with free tools. They're [ffmpeg and ffprobe](https://ffmpeg.org)
+(one download gives you both) and, for the captions, a transcription tool of your choice. The commands are written
+for a file called `reel.mp4`. On Windows, run them in PowerShell or Git Bash from the folder the file is in.
+
+| Check | Free tool | What you're looking for |
+|---|---|---|
+| Loudness | `ffmpeg` with `loudnorm` | About -14 LUFS for social, with peaks under -1 dBTP |
+| Length, size and frame rate | `ffprobe` | The length you meant, 1080x1920, steady 30 fps, a file the app will accept |
+| A look at the whole video | `ffmpeg` with `tile` | A contact sheet: no black frames, no odd jumps, the cover frame is the one you chose |
+| Captions match the speech | A transcription tool and a word comparison | No differences you didn't mean |
+| Safe areas | `ffmpeg` with `drawbox` | Nothing important under the zones each app covers |
+
+### Loudness
+
+Measure it first. This changes nothing and prints a summary:
+
+```bash
+ffmpeg -hide_banner -i reel.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null -
+```
+
+Read the line `Input Integrated`. Around -14 LUFS is right for social. If it's well off, a quiet clip at -22 or a loud
+one at -8, fix it into a new file and leave the original alone:
+
+```bash
+ffmpeg -i reel.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 192k reel-loud.mp4
+```
+
+The picture is copied untouched. Run the first command on `reel-loud.mp4` and `Input Integrated` should read close to
+-14.0. Platforms apply their own loudness rules and these numbers drift between them, so treat -14 as a sensible
+target, not a promise.
+
+### Length, size and frame rate
+
+```bash
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 reel.mp4
+```
+
+You should see something like this:
+
+```txt
+codec_name=h264
+width=1080
+height=1920
+r_frame_rate=30/1
+duration=8.000000
+size=236096
+```
+
+Check the width and height are 1080 and 1920, the frame rate is what you shot (30/1, or 30000/1001 for 29.97), and the
+duration is the one you meant. `size` is in bytes. If an app rejects the upload, the size is the first thing to check.
+
+### A contact sheet
+
+One picture of the whole video, so you can spot a black frame or a jump cut at a glance:
+
+```bash
+ffmpeg -i reel.mp4 -vf "fps=1/2,scale=270:-1,tile=5x3" -frames:v 1 sheet.png
+```
+
+That takes a frame every two seconds, shrinks each to 270 pixels wide and lays them out five across and three down.
+For a 30-second reel, `fps=1/2` gives you 15 frames, which fills the grid. Change `fps=1/2` to `fps=1` for a short
+clip. Open `sheet.png` and look at it the way you'd look at a phone screen.
+
+### Captions against the speech
+
+Rule one is that captions match what was said, word for word. Get a transcript of the finished video's audio, such as
+with the free Whisper tool (`pip install -U openai-whisper`, which uses ffmpeg too):
+
+```bash
+whisper reel.mp4 --model small --language en --output_format txt
+```
+
+Put the caption text in a second plain file, `captions.txt`, then compare the two. Save this as `compare_words.py`:
+
+```python
+import difflib, re, sys
+
+def words(path):
+    return re.findall(r"[a-z0-9']+", open(path, encoding="utf-8").read().lower())
+
+speech, captions = words(sys.argv[1]), words(sys.argv[2])
+changes = [c for c in difflib.SequenceMatcher(None, speech, captions).get_opcodes() if c[0] != "equal"]
+for kind, a1, a2, b1, b2 in changes:
+    print(f"{kind}: said '{' '.join(speech[a1:a2])}' / captioned '{' '.join(captions[b1:b2])}'")
+print(f"{len(changes)} difference(s)")
+```
+
+```bash
+python compare_words.py reel.txt captions.txt
+```
+
+Each line is a place where the two disagree. Dana's reel might print
+`replace: said 'you've' / captioned 'you have'`. Some of those are fine, and some are a wrong word. Read every one.
+Transcription tools make mistakes of their own, so when the two disagree, listen to the audio. The recording wins.
+
+### Safe areas
+
+Every app puts buttons and a caption bar over the video. This draws red zones on one frame so you can see whether your
+text sits underneath them:
+
+```bash
+ffmpeg -ss 3 -i reel.mp4 -frames:v 1 -vf "drawbox=x=0:y=0:w=1080:h=250:color=red@0.35:t=fill,drawbox=x=0:y=1440:w=1080:h=480:color=red@0.35:t=fill,drawbox=x=960:y=0:w=120:h=1920:color=red@0.35:t=fill" safe.png
+```
+
+`-ss 3` picks the frame three seconds in. The zones are a rough guide for a 1080x1920 video: the top 250 pixels, the
+bottom 480 and the right-hand 120. Apps change their layouts, so check each platform's current guide for the real
+numbers and edit the `drawbox` values. Pick a few frames where captions are showing. Anything that matters should
+sit in the clear part.
+
+None of this replaces step 10. A video can pass every number here and still not be worth watching.
 
 ## Who does what
 

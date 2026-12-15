@@ -122,15 +122,19 @@ Fix: delete the paragraph, or end on the detail before it.
 A question the writer answers in the next breath, or stacks three deep. "Sound familiar?" / "What if I
 told you" / "Have you ever wondered" / "The result?" / "Why does this matter?"
 A real question to the reader ("Ready to book?", "What time works Thursday?") is not a tell.
+<!-- vale off -->
 Bad: "Wobbly? Scratched? Faded? The result? Sam's chair looks new." Good: "Sam's chair looks new after one visit."
+<!-- vale on -->
 Fix: state the answer. Keep a question only if you want the reader to reply.
 
 ### 2.17 Over-explaining [OverExplaining]
 Saying it, then announcing you'll say it again more simply. "In other words," / "That is to say," /
 "Simply put," / "To put it another way," / "What this means is" / "Let me break this down" /
 "In simple terms" / "As I mentioned above".
+<!-- vale off -->
 Bad: "Glue needs time. In other words, the joint gets strong while it sits, not while you work."
 Good: "Glue needs time. The joint gets strong while it sits."
+<!-- vale on -->
 Fix: keep the first version, delete the restatement. Whether a whole paragraph explains too much is a
 read-aloud call.
 

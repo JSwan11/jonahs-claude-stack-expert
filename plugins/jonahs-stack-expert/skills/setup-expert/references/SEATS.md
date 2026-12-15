@@ -49,7 +49,7 @@ They sit in nine teams, the same ones the setup map uses:
 - sms-compliance-specialist: checks who you can text, the consent wording and records, and each draft. Not a lawyer.
 
 ## Business
-- business-coach: Marcus Reid (a coaching persona, not a real person), a blunt operator who finds the one thing holding your income back and gets a commitment.
+- business-coach: a blunt operator who finds the one thing holding your income back and gets a commitment.
 - operations-analyst: audits a small organization's back office (sign-ups, payments, customer lists) into a list of owned fixes.
 - sop-architect: writes the step-by-step process for a job you've already done well at least twice.
 - automation-engineer: builds hooks, scheduled tasks and automations for your own setup, with checks so nothing fails silently.
@@ -96,11 +96,11 @@ They sit in nine teams, the same ones the setup map uses:
 - inbox-cleanup-helper: clears promos from your own inbox and unsubscribes safely, trash only.
 
 ## Checks
-- fact-checker: the last check on health, youth sport or money content. Traces every claim to its source and flags private data.
+- fact-checker: the last check on health, child-related or money content. Traces every claim to its source and flags private data.
 - qa-verifier: independently tests a live site or app on phones, forms, links and accessibility, with a measured pass or fail.
 - gauntlet-critic: compares one result against one named example to beat and names the single biggest gap.
 - reality-checker: the must-run check before any build, site or visual is called done. Desktop and phone screenshots, or it sends it back with exact fixes.
-- youth-sport-compliance: drafts and flags youth sport waivers, consent forms and sponsor terms. Not a lawyer; a lawyer signs off.
+- youth-sport-compliance: forms, waivers and agreements for community groups: consent and photo consent forms, volunteer and contractor agreements, sponsorship wording. Not a lawyer; a lawyer signs off.
 
 ## Money and Delivery
 - financial-model-reviewer: checks a budget or forecast for broken formulas, missing cash items and weak guesses.

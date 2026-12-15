@@ -88,5 +88,5 @@ already 8 or more and nothing beats it, it stays.
 
 ## Your own rules sit on top
 
-A business's own rules (claims rules, youth-safety rules, the client's voice) sit above this one. When one caps a
+A business's own rules (claims rules, child-safety rules, the client's voice) sit above this one. When one caps a
 rung, that rule wins and the hook goes to the owner with the reason.

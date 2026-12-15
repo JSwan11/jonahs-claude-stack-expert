@@ -1,6 +1,6 @@
 # Jonah's Claude Stack: Expert Edition
 
-This is how I run a whole business with Claude: a team of specialists with written methods, a line of
+This is a way to run a small business with Claude: a team of specialists with written methods, a line of
 checks every job has to pass, and notes that carry from one chat to the next. You can read it, borrow
 from it, or install the whole thing.
 
@@ -10,7 +10,7 @@ from it, or install the whole thing.
 | **24 skills** | Design rules, a human-writing checker, a hook scorer, a guided setup, and seven business and marketing experts. |
 | **A panel of seven experts** | Playbooks built from the public work of Hormozi, Schwartz, Brunson, MrBeast, Weiss, Gerber and McNeill, with a method for settling it when they disagree. |
 | **5 safety guards** | Small programs that stop common mistakes, like saving a password online or saying "done" with no proof. They're off until you turn them on. |
-| **340 tools, posts and ideas, judged** | What I use, what's worth trying, what I passed on and why. |
+| **327 tools, posts and ideas, judged** | What I use, what's worth trying, what I passed on and why. |
 
 Made by Jonah at [builtbyjonah.ca](https://builtbyjonah.ca).
 
@@ -69,13 +69,19 @@ and turns on only the ones you pick. They catch mistakes; they aren't a security
 **The guides.**
 
 - [How a job runs](docs/HOW-A-JOB-RUNS.md) and [the quality checks](docs/QUALITY-CHECKS.md)
+- [House rules](docs/HOUSE-RULES.md): ten evidence rules and a few habits that every helper follows
+- [The learning loop](docs/LEARNING-LOOP.md): turn each missed mistake into a test or a rule, and retire rules that stop earning their place
+- [Scheduled jobs](docs/SCHEDULED-JOBS.md): a daily health check and five other look-only background jobs, with Windows, Mac and desktop app setup
+- [Tool scouting](docs/TOOL-SCOUTING.md): how to keep an inbox of saved links and decide on each one quickly
+- [When to use many helpers](docs/WORKFLOWS.md): the shapes of work that justify a crowd, and the ones that don't
 - [Spending wisely](docs/SPENDING-WISELY.md): strong work without burning through your plan
 - [How the reels get made](docs/REELS.md): the whole process, explained. The code isn't included.
 - [Six procedures](docs/procedures/) you can copy, and [a blank one](docs/procedures/TEMPLATE.md) to fill in
 
 **The stack list.** Every AI tool and idea I've looked at, with the decision and the reason:
 [in use and worth trying](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK.md), and
-[passed on](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK-SKIPPED.md).
+[passed on](plugins/jonahs-stack-expert/skills/setup-expert/references/STACK-SKIPPED.md). To keep one of your own, see
+[tool scouting](docs/TOOL-SCOUTING.md).
 
 **Notes that carry over.** Each project keeps a short `PROGRESS.md`. A new chat reads the latest entry before you type
 anything, and `/wrap-up` writes the next one and proves it's saved.
@@ -83,18 +89,18 @@ anything, and `/wrap-up` writes the next one and proves it's saved.
 ## Install it
 
 You can read everything here without installing a thing. To use it, you need the
-[Claude desktop app](https://claude.com/download) on a paid plan. This repo is private, so accept your invite first.
+[Claude desktop app](https://claude.com/download) on a paid plan.
 
 1. Open the Claude app, click **Code**, and open a new folder for your Claude work.
 2. Paste this and press Enter:
 
 ```txt
-I've accepted an invite to the private GitHub repo JSwan11/jonahs-claude-stack-expert. Help me sign in to GitHub on this computer with the GitHub CLI (I'll run gh auth login --web myself in a terminal, then gh auth setup-git), asking before you install anything. Then read SETUP.md from that repo with gh and follow it.
+Read SETUP.md from the GitHub repo JSwan11/jonahs-claude-stack-expert and follow it. If you need the GitHub CLI for that, help me sign in (I'll run gh auth login --web myself in a terminal, then gh auth setup-git), and ask before you install anything.
 ```
 
 Claude walks you through the rest and asks before every change. You sign in on GitHub's own page, never in the chat.
 
-**Comfortable with a terminal?** Once you're signed in to GitHub:
+**Comfortable with a terminal?** Run:
 
 ```bash
 claude plugin marketplace add JSwan11/jonahs-claude-stack-expert

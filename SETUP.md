@@ -42,7 +42,7 @@ Try these in order. Stop at the first one that works.
 2. `/plugin install jonahs-stack-expert@jonahs-claude-stack-expert`
 If the app doesn't accept those, they can click **+** next to the typing box, then **Add plugins** (or **Plugins**, then **Browse plugins**), and look for a way to add a marketplace, typing `JSwan11/jonahs-claude-stack-expert`, then install **jonahs-stack-expert**. Button names change, so check https://code.claude.com/docs/en/desktop and https://code.claude.com/docs/en/plugins/install.md first, and go by what's on their screen.
 
-**Option C: copy the files in.** If neither works, ask before downloading anything. While the repo is private, use `gh repo clone JSwan11/jonahs-claude-stack-expert` into a new, empty folder (they sign in to GitHub themselves first, as in the README). Once it's public, you can download https://github.com/JSwan11/jonahs-claude-stack-expert/archive/refs/heads/main.zip into a new, empty folder and unzip it instead. Then:
+**Option C: copy the files in.** If neither works, ask before downloading anything. Use `gh repo clone JSwan11/jonahs-claude-stack-expert` into a new, empty folder (if it asks for a sign-in, they do that themselves in a terminal, never in the chat), or download https://github.com/JSwan11/jonahs-claude-stack-expert/archive/refs/heads/main.zip into a new, empty folder and unzip it. Then:
 - Copy each file in `plugins/jonahs-stack-expert/agents/` into `~/.claude/agents/`.
 - Copy each folder in `plugins/jonahs-stack-expert/skills/` into `~/.claude/skills/`.
 If a file or folder with the same name is already there, copy it into ~/.claude/_old/<date>/ first and tell them. This way works, but it won't update by itself, so mention that.

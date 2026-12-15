@@ -139,3 +139,68 @@ Cutting these feels thrifty, and then you pay for the job twice:
 - `/context` shows what's filling up the current chat.
 
 Have a look once a week. If one habit is eating your plan, it's usually easy to spot there.
+
+## Watching spend over time
+
+A habit that works today can slip by spring. These five checks catch the slow drift, and a sudden jump, early.
+
+### A weekly baseline
+
+Once a week, look at how much you used and write the number down. After a month you know what a normal week looks
+like for you, and that's what makes an odd one visible. The `guardrails` skill has a small program for it, which adds up
+tokens from the chats on your computer and prints counts only:
+
+```bash
+python usage_report.py --days 7
+```
+
+Ask Claude where the guardrails skill's `scripts` folder is on your computer if you're not sure.
+
+### A spike threshold
+
+A baseline is only useful if something tells you when you've left it. Add `--compare` and it sets the last seven
+days against the seven before:
+
+```bash
+python usage_report.py --compare
+```
+
+```txt
+Tokens in the last 7 days: 3,333
+Tokens in the 7 days before: 1,111
+This week is 3.0x last week.
+  shop                                                   3,333           1,111
+SPIKE: this week is at least 2x last week. Check /usage and the biggest project above.
+```
+
+The default threshold is two times last week. Raise it with `--spike-at 3` if you have naturally lumpy weeks, or
+lower it if you want to hear sooner. With a spike it exits with `1`, so a [scheduled job](SCHEDULED-JOBS.md) can pick
+it up. If last week was empty, it says there's no baseline yet and never calls it a spike. The numbers cover only
+what Claude Code hasn't cleaned up yet, 30 days by default.
+
+### An audit of re-reads
+
+The same file read again and again in one chat is the most common quiet waste. Once a month, pick your busiest chat and
+look at which files it opened more than once. Ask Claude: "List every file you read more than once in this chat and
+why." Usually the answer is "it was changed in between" (fine) or "to be safe" (waste). The `read-once` guard in the
+[guards guide](../plugins/jonahs-stack-expert/skills/guardrails/references/GUARDS.md) stops the second kind
+automatically, if you turn it on.
+
+### Context-size checkpoints
+
+Don't wait until a chat is slow to deal with its size. Pick two points in a long job, and at each one run `/context`:
+
+1. **About halfway through the room.** Finish the step you're on, then save your notes: ask for a short entry in
+   `PROGRESS.md` of what's done and what's next.
+2. **When it's nearly full.** Close the job with `/wrap-up`, then `/clear` and continue in a fresh chat from the
+   notes.
+
+Saving first is the point. Clearing without notes loses the thread, and then you pay to rebuild it.
+
+### The cheap model for lookups and sorting
+
+Finding, counting, sorting and reading something back don't need your strongest model. Run them on a light one:
+`/model` in a chat, or `model: haiku` in a helper that only does that kind of work. Keep the stronger models for
+judgment: writing, planning, checking. The table above has the details. Before you downgrade anything that matters,
+run the same job both ways once and compare the results. If the light model's answer is as good, you've saved
+something for free. If it's worse, you've learned that for a few cents.

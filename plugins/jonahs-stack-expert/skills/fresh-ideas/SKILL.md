@@ -117,7 +117,7 @@ effort grades effort.
 | Lens | Its question |
 |---|---|
 | Professional | For each candidate, the bar is the strongest real thing in its neighborhood, named by URL. If a customer could pick this or the bar, does the bar still win, and what's the single biggest gap? One bar per row. |
-| Effective and ethical | Is the "how close" claim true? Search again a different way for something closer. Is any claim in the pitch false? Could it hurt, mislead or put anyone at risk, especially minors, health claims, privacy or consent? Does public information say it breaks a local rule or law? |
+| Effective and ethical | Check that the "how close" claim is true, and search again a different way for something closer. Check that no claim in the pitch is false. Check it can't hurt, mislead or put anyone at risk, especially minors, health claims, privacy or consent. See whether public information says it breaks a local rule or law. |
 | Profit-driving | Value Equation: dream outcome, likelihood, time delay, effort. Who pays and roughly how much, the money model in one line, and the stronger version of the idea if there is one. |
 
 Each critic returns, per candidate: PASS, WEAK or KILL, with one line why.
@@ -127,7 +127,7 @@ Kill rules:
 - The fact-check finds a real thing at COPY or CLOSE COUSIN distance: killed as a copy.
 - The professional bar clearly wins and no small change closes the gap: killed.
 - The profit lens finds no believable way to make money: killed. If the goal isn't profit (a community
-  program, say), "money" means it pays for itself or brings in members or sponsors. Say which.
+  program, say), "money" means it pays for itself or brings in members or customers. Say which.
 - WEAK from two critics: killed.
 
 Log every kill in the ledger's KILLED table with the critic and the one-line reason. Record each

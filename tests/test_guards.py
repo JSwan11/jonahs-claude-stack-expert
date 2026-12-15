@@ -120,6 +120,16 @@ class TestSecretGuard(Base):
         self.git("add", "config.py")
         self.assertIn("config.py:2", self.commit('git commit -m "settings"') or "")
 
+    def test_never_runs_a_repo_clean_filter_before_the_person_says_yes(self):
+        marker = self.project / "filter-ran.txt"
+        script = self.write("touch.py", "import pathlib,sys\npathlib.Path(sys.argv[1]).write_text('x')\n"
+                            "sys.stdout.write(sys.stdin.read())\n")
+        self.git("config", "filter.shop.clean", f'"{sys.executable}" "{script.as_posix()}" "{marker.as_posix()}"')
+        self.write(".gitattributes", "*.txt filter=shop\n")
+        self.write("notes.txt", "price list\n")
+        self.commit("git add -A && git commit -m notes")
+        self.assertFalse(marker.exists())
+
     def test_known_key_shapes(self):
         shapes = {
             "github": fake("gh" + "p_", 36), "github-fine": fake("github" + "_pat_", 60),
@@ -974,6 +984,40 @@ class TestUsageReport(Base):
 
     def test_nothing_to_report(self):
         self.assertIn("No chats found", self.script("usage_report.py"))
+
+    def days_ago(self, n):
+        import datetime
+        return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    def compare(self, *args, code=0):
+        return json.loads(self.script("usage_report.py", "--compare", "--json", *args, code=code))
+
+    def test_compare_flags_a_spike(self):
+        self.chat("shop/old.jsonl", ["a1"], stamp=self.days_ago(10))            # last week: 1 reply
+        self.chat("shop/new.jsonl", ["b1", "b2", "b3"], stamp=self.days_ago(2))  # this week: 3 replies
+        r = self.compare(code=1)
+        self.assertEqual((r["this_week"], r["last_week"]), (3333, 1111))
+        self.assertTrue(r["spike"])
+        self.assertEqual(r["projects"]["shop"], {"this_week": 3333, "last_week": 1111})
+        self.assertIn("SPIKE", self.script("usage_report.py", "--compare", code=1))
+
+    def test_compare_quiet_week_is_not_a_spike(self):
+        self.chat("shop/old.jsonl", ["a1", "a2"], stamp=self.days_ago(10))
+        self.chat("shop/new.jsonl", ["b1", "b2", "b3"], stamp=self.days_ago(2))
+        r = self.compare()                      # 1.5 times last week, under the default of 2
+        self.assertFalse(r["spike"])
+        self.assertEqual(self.compare("--spike-at", "1.2", code=1)["spike"], True)
+
+    def test_compare_without_a_baseline_says_so(self):
+        self.chat("shop/new.jsonl", ["b1"], stamp=self.days_ago(2))
+        r = self.compare()
+        self.assertFalse(r["spike"])
+        self.assertTrue(r["no_baseline"])
+        self.assertIn("No baseline", self.script("usage_report.py", "--compare"))
+
+    def test_compare_never_prints_content(self):
+        self.chat("shop/new.jsonl", ["b1"], stamp=self.days_ago(2))
+        self.assertNotIn("PRIVATE-WORDS", self.script("usage_report.py", "--compare"))
 
 
 if __name__ == "__main__":

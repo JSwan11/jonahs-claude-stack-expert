@@ -284,7 +284,7 @@ The paid-build motion layer (scroll reveals, hover set, smooth scroll) is a buil
 Art direction starts with the A4 brief. G1-G3 and G9-G12 check the pictures; G4-G8 and G13 check how they load.
 | ID | Rule | Check | For | Src | Kind |
 |---|---|---|---|---|---|
-| G1 | Any image that might be AI gets checked at 200%. | Five kinds of artefact: anatomy (hands, teeth, eyes), style (plastic skin, too-perfect light), function (garbled text on signs and jerseys, tools held the wrong way, impossible gear), physics (shadows and reflections disagree), culture (wrong logos or dress). One hit fails. Never use AI images posing as the client's own business. | all | AR, DB | floor |
+| G1 | Any image that might be AI gets checked at 200%. | Five kinds of artefact: anatomy (hands, teeth, eyes), style (plastic skin, too-perfect light), function (garbled text on signs and clothing, tools held the wrong way, impossible gear), physics (shadows and reflections disagree), culture (wrong logos or dress). One hit fails. Never use AI images posing as the client's own business. | all | AR, DB | floor |
 | G2 | Images carry real descriptions. | Every image that means something has alt text saying its purpose in context. Decorative images have empty alt. | web mob email | W3, AD | floor |
 | G3 | No important words baked into images. | Headlines, prices, dates and buttons are live text on web and email. A social graphic reused on the site gets its words as real text. | web mob email | W3, MC | floor |
 | G4 | Images reserve their space. | Every img, video and embed has width and height (or `aspect-ratio`), so nothing jumps under a finger. Layout shift is scored in G6 and G13. | web mob | WD, LH | floor |

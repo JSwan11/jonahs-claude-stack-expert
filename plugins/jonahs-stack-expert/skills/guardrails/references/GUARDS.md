@@ -124,6 +124,90 @@ again when the call works, when you send a message, and separately for each help
 - A retry with a small change counts as a new call.
 - Calls a hook or a permission rule refused. Claude Code doesn't report those as failures, so they aren't counted.
 
+## A ready-made deny list
+
+The guards read commands and think about them. Claude Code's own permission rules are simpler and stricter: a command
+that matches a deny rule never runs, whatever the guard decides. Using both is better than either one. This is a
+starting list for the five commands that cause the most regret: force pushes, hard resets, `git clean -fdx`, deleting
+broad folders, and `git stash`. Add it to the `permissions` block of your `settings.json`, keeping anything already
+there:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -fdx*)",
+      "Bash(git clean -xfd*)",
+      "Bash(git clean -fd*)",
+      "Bash(git stash *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(rm -rf .)",
+      "Bash(rm -rf ..*)",
+      "Bash(rm -rf ./*)",
+      "PowerShell(Remove-Item -Recurse*)",
+      "PowerShell(Remove-Item * -Recurse*)"
+    ]
+  }
+}
+```
+
+If you ask Claude to add it, it should back up `settings.json` first and check the file still parses afterwards.
+
+What to know before you rely on it:
+
+- **It matches the way a command is written.** The rule syntax is in the
+  [permissions docs](https://code.claude.com/docs/en/permissions). `rm -fr`, `rm -r -f`, `git -C . push --force` and
+  `bash -c "..."` all get past a pattern written for the usual spelling. The `danger-guard` above catches more of
+  those. Neither catches everything.
+- **`--force*` also blocks `--force-with-lease`**, which is the safer way to force a push. If you want that one allowed,
+  remove the first two lines and rely on `danger-guard` for the rest.
+- **`git stash *` blocks every stash command**, including looking at your stashes. That's the intent. Commit to a branch
+  instead.
+- **A deny rule can't be overridden by an allow rule.** If you need one of these commands for real, type it yourself in
+  the chat with `!` in front.
+- **Check it.** Ask Claude to run `git push --force` in a scratch folder with no remote. You should see a refusal that
+  names the rule, and nothing should run.
+
+## Two optional ideas
+
+Neither is switched on or shipped here. They're worth knowing about if the mistakes they prevent have happened to you.
+
+**A pre-commit text check.** Git can run a small script before every commit and stop the commit when it fails. A
+simple one looks through the lines you're about to add for words or phrases you never want in your writing, such as
+the filler that makes copy sound like a machine. Save this as `.git/hooks/pre-commit` in a project and make it
+executable (`chmod +x .git/hooks/pre-commit`):
+
+```sh
+#!/bin/sh
+# Stops a commit when a line it adds uses a word on your banned list. Edit the list to suit you.
+BANNED='synergy|game-changer|cutting-edge'
+HITS=$(git diff --cached -U0 -- '*.md' '*.txt' '*.html' | grep '^+' | grep -v '^+++' | grep -iE "$BANNED")
+if [ -n "$HITS" ]; then
+  echo "Commit stopped. These added lines use words on your banned list:"
+  echo "$HITS"
+  echo "Fix them, or commit with --no-verify if you really mean it."
+  exit 1
+fi
+```
+
+It only sees commits made through Git on that computer, and anyone can skip it with `--no-verify`. It's a tripwire
+for habits, nothing stronger. The Vale writing checker mentioned in [the quality checks](../../../../../docs/QUALITY-CHECKS.md)
+does the same job with proper rules, if you'd rather run that.
+
+**"A design brief needs a named bar."** The [quality checks](../../../../../docs/QUALITY-CHECKS.md) explain why a design
+job should name one real example to beat. A guard could enforce that: before a design helper starts, check the brief
+for a line that begins `Bar:` followed by a web address or a file, and stop with a one-line message if it's missing. It's
+a text check on the brief and nothing more, so it can't tell whether the example is a good one, only that you picked
+one before starting. Most people do fine with the habit and don't need the program.
+
 ## Where things live
 
 Everything goes in a `guardrails` folder inside your Claude Code folder (`~/.claude`, or wherever `CLAUDE_CONFIG_DIR`
@@ -156,6 +240,8 @@ need a variable it doesn't know, or anything about MCP servers.
 `usage_report.py` adds up tokens from the transcripts on your computer, by project, and main chat against helpers. It
 counts each reply once by its id, prints counts only, and can only see what Claude Code hasn't cleaned up yet (30 days
 by default).
+`--compare` sets the last 7 days against the 7 before and flags a spike (it exits with 1 when this week is at least twice
+last week, or whatever `--spike-at` says).
 
 ## How they were tested
 

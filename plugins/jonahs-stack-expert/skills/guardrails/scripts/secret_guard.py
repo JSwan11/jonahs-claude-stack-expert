@@ -126,6 +126,13 @@ class Rehearsal:
         self.unsure = False
         if not self.top:
             return
+        # A repo can name its own programs to run on `git add` (clean filters). Rehearsing would run them early,
+        # before the person said yes, so in a repo like that we skip the rehearsal and say we're unsure instead.
+        programs = self.ask(folder, "config", "--get-regexp", r"^filter\..*\.(clean|process)$") or ""
+        self.risky = any(not line.startswith("filter.lfs.") for line in programs.splitlines() if line.strip())
+        if self.risky:
+            self.unsure = True
+            return
         index, objects = (os.path.join(folder, p) for p in (index, objects))
         if os.path.exists(index):
             shutil.copy2(index, os.path.join(temp, "index"))
@@ -135,6 +142,8 @@ class Rehearsal:
                         GIT_ALTERNATE_OBJECT_DIRECTORIES=os.pathsep.join(filter(None, others)))
 
     def ask(self, folder, *args):
+        if args and args[0] == "add" and getattr(self, "risky", False):
+            return None
         """Run git. Its output, or None when it failed or ran out of time."""
         left = self.deadline - time.monotonic()
         if left <= 0:
