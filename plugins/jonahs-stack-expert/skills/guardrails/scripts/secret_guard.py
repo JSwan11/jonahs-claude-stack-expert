@@ -131,8 +131,9 @@ class Rehearsal:
         programs = self.ask(folder, "config", "--get-regexp", r"^filter\..*\.(clean|process)$") or ""
         # Only the exact "lfs" filter is made harmless by self.settings. A name like filter.lfs.x.clean is a
         # different filter (subsection "lfs.x"), so compare the whole middle part of the key, not its start.
-        keys = [line.split()[0].lower() for line in programs.splitlines() if line.strip()]
-        self.risky = any(k[len("filter."):k.rfind(".")] != "lfs" for k in keys)
+        # Subsection names are case-sensitive (filter.LFS is not filter.lfs), so compare the exact key, as written.
+        keys = [line.split(" ", 1)[0] for line in programs.splitlines() if line.strip()]
+        self.risky = any(k not in ("filter.lfs.clean", "filter.lfs.process") for k in keys)
         if self.risky:
             self.unsure = True
             return

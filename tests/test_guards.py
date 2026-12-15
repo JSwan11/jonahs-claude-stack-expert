@@ -134,11 +134,14 @@ class TestSecretGuard(Base):
         marker = self.project / "filter-ran.txt"
         script = self.write("touch.py", "import pathlib,sys\npathlib.Path(sys.argv[1]).write_text('x')\n"
                             "sys.stdout.write(sys.stdin.read())\n")
-        self.git("config", "filter.lfs.shop.clean", f'"{sys.executable}" "{script.as_posix()}" "{marker.as_posix()}"')
-        self.write(".gitattributes", "*.txt filter=lfs.shop\n")
-        self.write("notes.txt", "price list\n")
-        self.commit("git add -A && git commit -m notes")
-        self.assertFalse(marker.exists())
+        for name in ("lfs.shop", "LFS"):
+            with self.subTest(name):
+                self.git("config", f"filter.{name}.clean", f'"{sys.executable}" "{script.as_posix()}" "{marker.as_posix()}"')
+                self.write(".gitattributes", f"*.txt filter={name}\n")
+                self.write("notes.txt", "price list " + name + "\n")
+                self.commit("git add -A && git commit -m notes")
+                self.assertFalse(marker.exists())
+                self.git("config", "--unset", f"filter.{name}.clean")
 
     def test_a_risky_repo_index_is_left_alone(self):
         self.git("config", "filter.shop.clean", "cat")
