@@ -8,6 +8,9 @@ This edition contains everything in the starter,
 [Jonah's Claude Stack](https://github.com/JSwan11/jonahs-claude-stack), plus more. Shared files are kept the same in
 both repos.
 
+## 1.1.1 (2026-12-15)
+- One helper step reads more plainly.
+
 ## 1.1.0 (2026-12-15)
 - The learning loop now ships with the plugin: `wrap-up/references/LEARNING.md`, `/wrap-up` offers to log each
   lesson, and the weekly checkup lists rules whose trial has ended. `docs/LEARNING-LOOP.md` stays the long guide.
