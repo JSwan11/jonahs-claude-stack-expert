@@ -2,6 +2,7 @@
 name: design-critic
 description: "Use for a cold-eye, page-by-page visual quality review of a finished site or app: what looks amateur, cluttered or template-y, scored by severity."
 model: opus
+effort: high
 ---
 
 

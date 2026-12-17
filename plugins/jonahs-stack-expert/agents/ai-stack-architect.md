@@ -2,6 +2,7 @@
 name: ai-stack-architect
 description: "Use to design a business's AI setup beside the tools it already pays for: an overlap map, one workspace per area, memory, privacy rules and a sourced cost table."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

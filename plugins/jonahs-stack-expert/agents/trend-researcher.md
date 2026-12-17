@@ -2,6 +2,7 @@
 name: trend-researcher
 description: "Use to tell a durable trend from a one-week spike before building a shoot day on it, and to build per-brand reel profiles instead of niche folklore."
 model: opus
+effort: medium
 ---
 
 ## Identity

@@ -66,15 +66,29 @@ it's thin. None of these people are connected to this project.
 and turns on only the ones you pick. They catch mistakes; they aren't a security system. The limits are written down in
 [GUARDS.md](plugins/jonahs-stack-expert/skills/guardrails/references/GUARDS.md).
 
+**A few extras.** All of them are optional, and `/setup-expert` offers each one and asks first.
+
+- **An expert review in one go.** `/jonahs-stack-expert:expert-review` with a file or some pasted text runs up to five
+  checkers at once (facts, plain words, will it work, fresh eyes, and layout for visual pieces), then hands you one
+  ranked fix list. It looks and changes nothing. Running many helpers at once uses more of your plan.
+- **Plain answers.** An answer style you can switch on: a few lines in everyday words, more detail only when you ask.
+- **Your business basics.** Four short, optional questions (business name, what you do, spelling, tone) that the
+  writing check and the team lead use. Nothing sensitive goes there.
+- **Helpers that remember.** 23 helpers keep short notes about your project between chats, in `.claude/agent-memory/`.
+  They're told never to store passwords, keys or client secrets.
+
 **The guides.**
 
 - [How a job runs](docs/HOW-A-JOB-RUNS.md) and [the quality checks](docs/QUALITY-CHECKS.md)
 - [House rules](docs/HOUSE-RULES.md): ten evidence rules for checking work, which you can paste into your own `CLAUDE.md`. Each helper also carries a short list of everyday habits at the end of its file
 - [The learning loop](docs/LEARNING-LOOP.md): turn each missed mistake into a test or a rule, and retire rules that stop earning their place
-- [Scheduled jobs](docs/SCHEDULED-JOBS.md): a daily health check and five other look-only background jobs, with Windows, Mac and desktop app setup
+- [Scheduled jobs](docs/SCHEDULED-JOBS.md): a daily health check and five other look-only background jobs, with Windows, Mac and desktop app setup, plus cloud jobs that run with your computer off
 - [Tool scouting](docs/TOOL-SCOUTING.md): how to keep an inbox of saved links and decide on each one quickly
-- [When to use many helpers](docs/WORKFLOWS.md): the shapes of work that justify a crowd, and the ones that don't
-- [Spending wisely](docs/SPENDING-WISELY.md): strong work without burning through your plan
+- [When to use many helpers](docs/WORKFLOWS.md): the shapes of work that justify a crowd, the ones that don't, and how to run a big job across many helpers at once
+- [Spending wisely](docs/SPENDING-WISELY.md): strong work without burning through your plan, including how hard each helper thinks and which ones keep notes
+- [Using it from your phone](docs/PHONE.md): carry on a chat from the Claude app while your computer does the work
+- [Fewer permission pop-ups](docs/PERMISSIONS.md): what auto mode does, what it still stops, and how to turn it on if you want it
+- [Testing the skills](docs/EVALS.md): a small test suite that checks key skills load when they should and do their job, compared with no plugin
 - [How the reels get made](docs/REELS.md): the whole process, explained. The code isn't included.
 - [Six procedures](docs/procedures/) you can copy, and [a blank one](docs/procedures/TEMPLATE.md) to fill in
 
@@ -104,7 +118,7 @@ you keep or retire each one. The short version ships with the plugin as
 You can read everything here without installing a thing. To use it, you need the
 [Claude desktop app](https://claude.com/download) on a paid plan. On Windows, the notes that carry between chats also
 need Git for Windows (free), which the setup offers to install with your yes. The optional safety guards need
-Python 3.8 or newer, and `/guardrails` tells you if it's missing.
+Python 3.8 or newer, and `/guardrails` tells you if it's missing. Version 1.2.0 needs Claude Code 2.1.271 or newer.
 
 1. Open the Claude app, click **Code**, and open a new folder for your Claude work.
 2. Paste this and press Enter:

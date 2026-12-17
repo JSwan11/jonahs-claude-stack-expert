@@ -78,6 +78,58 @@ waste in the other direction.
 Most helpers in this stack are set to Opus, and the ones that mostly measure or build to a clear spec are set to
 Sonnet. You can ask the setup expert to change that.
 
+## Effort and memory per helper
+
+Every helper has an `effort:` line under its `model:` line, and some have a `memory:` line too. Both are
+[standard helper settings](https://code.claude.com/docs/en/sub-agents).
+
+### The effort ladder
+
+Effort is how hard a helper thinks before it answers. Current models
+[default to medium](https://code.claude.com/docs/en/model-config), so only the helpers that need more get more.
+
+| Level | What lands here | Helpers |
+|---|---|---|
+| xhigh | Money, law, safety and final checks, where one missed detail costs real money or trust | financial-model-reviewer, small-business-accountant-canada, youth-sport-compliance, sms-compliance-specialist, fact-checker, gauntlet-critic |
+| high | Strategy, planning, architecture, audits and sign-off gates | team-lead, the strategists and architects, business-coach, backend-engineer, the auditors, design-critic, reality-checker, qa-verifier, pc-helper and the rest of the judging seats (34 in all) |
+| medium | Making things to a clear brief: copy, graphics, video, pages, scripts, reports | 31 helpers, from web-developer to hook-copywriter |
+| low | Routine sorting with an easy undo | inbox-cleanup-helper (it only moves mail to the trash) |
+
+Nothing is set to `max`. If a model doesn't offer the level you set, Claude Code
+[drops to the nearest level below it](https://code.claude.com/docs/en/model-config).
+
+### Which helpers remember, and where
+
+A helper with memory keeps a short notebook between chats: decisions you made, fixes it needed more than once, how
+you like that kind of work done, and where things live. Each one has a "What to remember" section saying what's
+worth keeping. Every one of them is told never to store passwords, keys, tokens, card or bank numbers, client
+secrets or private personal details, and to keep its `MEMORY.md` under 200 lines.
+
+How the scope was picked:
+
+- **project** (20 helpers): the ones that work the same project again and again and do better
+  for remembering it. team-lead, brand-strategist, audience-voice-strategist, art-director, conversion-copywriter,
+  hook-copywriter, content-strategist, growth-lead, funnel-architect, offer-architect, business-coach,
+  fact-checker, reality-checker, qa-verifier, client-success-lead, email-marketing-specialist,
+  social-performance-analyst, delivery-time-auditor, build-scoping-estimator and web-developer.
+  Their notes live in `.claude/agent-memory/<helper>/` inside the project, so they can be checked in with it.
+- **user** (3 helpers): the ones whose work is about your computer or your own Claude setup, which is the same
+  in every project. pc-helper, ai-efficiency-engineer and skill-architect. Their notes live in
+  `~/.claude/agent-memory/<helper>/`.
+- **none** (the other 49): one-off jobs that start fresh each time. Two are left out on purpose. gauntlet-critic
+  and design-critic are meant to look with cold eyes, and a memory of what was intended would get in the way.
+  setup-auditor is left out too: turning memory on gives a helper the tools to write files, and that one promises
+  to only look.
+
+### Turning either off
+
+- **Effort:** set the `CLAUDE_CODE_EFFORT_LEVEL` environment variable and it
+  [overrides every helper's own setting](https://code.claude.com/docs/en/sub-agents). Or edit the helper's
+  `effort:` line.
+- **Memory:** turn auto memory off (the `autoMemoryEnabled` setting, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY`) and the
+  `memory:` lines [have no effect](https://code.claude.com/docs/en/sub-agents). To stop one helper, delete its
+  `memory:` line. To wipe what it learned, delete its folder under `.claude/agent-memory/`.
+
 ## Helpers: when they earn their keep
 
 Each helper [works in its own separate space](https://code.claude.com/docs/en/sub-agents) and sends back a

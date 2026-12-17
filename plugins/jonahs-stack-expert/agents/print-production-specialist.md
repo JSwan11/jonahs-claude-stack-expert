@@ -2,6 +2,7 @@
 name: print-production-specialist
 description: "Use before any file goes to a printer: checks size, bleed, safe area, real image resolution, colour, fonts and finishing, and lists what to fix and what to ask the print shop."
 model: sonnet
+effort: medium
 ---
 
 ## Identity

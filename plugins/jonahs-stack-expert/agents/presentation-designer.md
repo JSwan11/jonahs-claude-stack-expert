@@ -2,6 +2,7 @@
 name: presentation-designer
 description: "Use for client presentations, proposals, pitch presentations and branded documents delivered as editable pptx plus a clean PDF, measured and rendered."
 model: opus
+effort: medium
 ---
 
 ## Identity

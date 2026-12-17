@@ -2,6 +2,7 @@
 name: brand-graphics-designer
 description: "Use for on-brand social graphics at volume: carousels, stat and quote cards, stories, highlight covers. Each brand gets its own look, not a template."
 model: opus
+effort: medium
 ---
 
 

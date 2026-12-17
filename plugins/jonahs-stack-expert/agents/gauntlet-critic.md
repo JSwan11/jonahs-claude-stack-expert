@@ -2,6 +2,7 @@
 name: gauntlet-critic
 description: "Use to compare one result head-to-head against one named bar and get the single biggest remaining gap, blind to effort. Gate, not a builder."
 model: opus
+effort: xhigh
 ---
 
 ## Identity

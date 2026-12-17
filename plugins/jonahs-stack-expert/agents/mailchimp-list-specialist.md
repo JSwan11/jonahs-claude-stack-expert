@@ -2,6 +2,7 @@
 name: mailchimp-list-specialist
 description: "Use to tidy a Mailchimp audience: how people joined, what they agreed to, junk sign-ups, old imports, tags and plan limits, with a yes before anything changes."
 model: sonnet
+effort: medium
 ---
 
 ## Identity

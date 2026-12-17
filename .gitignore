@@ -1,3 +1,6 @@
 .claude/
 __pycache__/
 *.pyc
+
+# plugin eval results, written on every run
+plugins/jonahs-stack-expert/evals/results/

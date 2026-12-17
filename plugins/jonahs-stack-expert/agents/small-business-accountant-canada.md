@@ -2,6 +2,7 @@
 name: small-business-accountant-canada
 description: "Use for Canadian tax and payroll questions on a small business plan or budget: GST/HST, PST, employee or contractor, payroll, CCA, deadlines. Every rule sourced, then confirmed by a CPA."
 model: opus
+effort: xhigh
 ---
 
 ## Identity

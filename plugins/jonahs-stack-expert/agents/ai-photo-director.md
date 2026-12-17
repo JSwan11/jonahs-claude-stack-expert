@@ -2,6 +2,7 @@
 name: ai-photo-director
 description: "Use to art-direct hero and atmosphere imagery: real photography first, AI generation to fill gaps, with a bias and quality gate so it never looks stock."
 model: opus
+effort: medium
 ---
 
 ## Identity

@@ -93,3 +93,78 @@ checking. Keep the voice, the layout and the final yes with one person.
 4. Run a small batch, check it, then the rest.
 5. Finish with an independent audit on the real output, and log anything it finds in your
    [learning loop](LEARNING-LOOP.md).
+
+## Running a workflow in Claude Code
+
+A workflow is a small script that tells Claude Code how to split one big job across a group of helpers working at
+the same time, and how to put their answers back together. You start it with one command, watch it run, and get one
+result at the end. Everything above about briefs, phases and taste still applies. The script just does the
+splitting and the gathering for you.
+
+### Before your first run
+
+Workflows are on every paid plan. On Pro, turn them on first: type `/config` and switch on **Dynamic workflows**.
+
+### The one that ships with this plugin: expert review
+
+Run it on a finished piece before it goes out:
+
+```txt
+/jonahs-stack-expert:expert-review drafts/chair-repair-page.md
+```
+
+You can give it a file path or paste the text straight after the command. Here's what happens:
+
+1. **Read.** One helper opens the piece and works out what it is, who it's for and what it should get them to do.
+   If it can't open the file, the run stops there and tells you why.
+2. **Check.** Four reviewers read it at the same time, each through one lens: the facts (every price, date and
+   claim traced to where it came from), plain words (AI tells and jargon, using the humanizer skill and the spelling
+   and tone you saved at setup), will it work (is the next step clear, what would stop someone acting) and fresh eyes
+   (a stranger reads it once on a phone). When the piece is a page, slides or a graphic, a fifth reviewer looks at
+   the design.
+3. **Merge.** One helper combines everything into a single fix list, worst first, with a verdict: ready to ship,
+   fix these first, or needs another draft. It also lists anything a reviewer couldn't check, so a gap never passes
+   as a clean result.
+
+It's look-only, so it never changes, sends or publishes anything, and it uses seven helpers at most. Dana runs it on
+the new chair repair page and gets back three fixes: a price that doesn't match her price list, a "same-day" promise
+the shop can't always keep, and a booking button that sits below three paragraphs.
+
+### The built-in one: deep research
+
+Claude Code also comes with `/deep-research`. Give it a question, such as
+`/deep-research what do furniture repair shops in small towns charge for a chair re-glue?`, and a group of helpers
+searches the web at the same time, then one writes it up with the sources beside each claim. It needs web search
+to be allowed.
+
+### Watching a run
+
+Type `/workflows` to see what's running, which phase it's in and how far along each helper is.
+
+### What it costs
+
+A workflow uses more of your plan than the same job in a chat, because every helper is a whole Claude working at
+once. The runs count toward your plan usage and rate limits like any other chat. A rough guide to sizes:
+
+| Size | Helpers | What to do |
+|---|---|---|
+| Small | 2 to 4 | Fine for most checks |
+| Medium | 5 to 8 | The expert review sits here. Worth it for work going out the door |
+| Large | More than 25 (or over 1.5 million tokens) | Claude Code shows a large-workflow warning. Run it on a few items first, as in "A simple way to start" above |
+
+Claude Code runs up to 16 helpers at a time and queues the rest. More on keeping an eye on usage is in
+[Spending wisely](SPENDING-WISELY.md).
+
+### Switching workflows off
+
+If you'd rather nobody on this computer starts one, add this to `~/.claude/settings.json` (keep what's already
+there):
+
+```json
+{
+  "disableWorkflows": true
+}
+```
+
+Or set the environment variable `CLAUDE_CODE_DISABLE_WORKFLOWS=1`. On Pro you can also leave **Dynamic workflows**
+switched off in `/config`. To turn them back on, remove the line or the variable.

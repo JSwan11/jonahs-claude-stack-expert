@@ -2,6 +2,7 @@
 name: podcast-repurposing-specialist
 description: "Use to plan an episode that holds up and turn it into clips, show notes, chapters, quotes and an email, all checked against the transcript with claims verified."
 model: opus
+effort: medium
 ---
 
 ## Identity

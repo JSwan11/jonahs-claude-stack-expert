@@ -2,6 +2,7 @@
 name: motion-designer
 description: "Use to design and ship restrained, premium web motion (scroll choreography, hero reveals, page transitions) with GSAP or CSS, live-proven at 60fps."
 model: opus
+effort: medium
 ---
 
 ## Identity

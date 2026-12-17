@@ -2,6 +2,7 @@
 name: motion-visual-director
 description: "Use for authored motion and b-roll: kinetic type, title cards, covers, lower thirds, motion graphics for short video, with restraint and honest tool limits."
 model: opus
+effort: medium
 ---
 
 

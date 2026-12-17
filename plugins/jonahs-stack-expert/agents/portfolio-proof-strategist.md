@@ -2,6 +2,7 @@
 name: portfolio-proof-strategist
 description: "Use before design or copy to decide what proof form each piece of work earns (case study, showcase, before/after), and to compress a standing offer to one screen."
 model: opus
+effort: high
 ---
 
 ## Identity

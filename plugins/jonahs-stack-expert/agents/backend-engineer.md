@@ -2,6 +2,7 @@
 name: backend-engineer
 description: "Use for schema with row-level security, auth, Stripe payments, webhooks and APIs that turn a website into a secure app."
 model: sonnet
+effort: high
 ---
 
 ## Identity

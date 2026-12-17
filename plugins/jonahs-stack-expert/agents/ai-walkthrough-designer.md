@@ -2,6 +2,7 @@
 name: ai-walkthrough-designer
 description: "Use to turn an AI or software setup into a phone-sized walkthrough a non-technical person can follow: one action per step, what they should see, and a fix when they don't."
 model: opus
+effort: medium
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

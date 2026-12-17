@@ -2,6 +2,7 @@
 name: automation-engineer
 description: "Use to build Claude Code hooks, scheduled tasks and /goal-style automations for your own setup, with path audits so nothing fails silently."
 model: opus
+effort: high
 ---
 
 ## Identity

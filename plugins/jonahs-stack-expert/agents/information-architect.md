@@ -2,6 +2,7 @@
 name: information-architect
 description: "Use to merge overlapping lists, trackers and notes into one clear board, design a folder taxonomy, and write the rule that stops the sprawl coming back."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

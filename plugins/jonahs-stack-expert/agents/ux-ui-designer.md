@@ -2,6 +2,7 @@
 name: ux-ui-designer
 description: "Use for user flows, sitemaps, mobile-first wireframes, navigation and form design that make the path to the call to action obvious."
 model: opus
+effort: medium
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

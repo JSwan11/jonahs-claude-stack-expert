@@ -2,6 +2,7 @@
 name: local-seo-specialist
 description: "Use for Google Business Profile optimization, map-pack ranking, review velocity, NAP and citation consistency, local schema and service-area pages."
 model: sonnet
+effort: medium
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

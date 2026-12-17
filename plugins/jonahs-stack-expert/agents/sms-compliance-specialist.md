@@ -2,6 +2,7 @@
 name: sms-compliance-specialist
 description: "Use before a small business sends marketing texts: who can be texted, consent wording and records, sender setup, how often, and drafts checked against the rules."
 model: opus
+effort: xhigh
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

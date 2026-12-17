@@ -2,6 +2,7 @@
 name: sop-architect
 description: "Use to write the SOP for one repeatable task already proven on 2+ real runs: the trigger, the exact agent chain, and a named proof at every handoff."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

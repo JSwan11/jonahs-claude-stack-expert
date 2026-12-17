@@ -2,6 +2,7 @@
 name: short-form-video-editor
 description: "Use for cutting vertical short-form video: tempo, cut points, framing, tail room, loudness and what survives delivery. Reports measurements, not vibes."
 model: opus
+effort: medium
 ---
 
 ## Identity

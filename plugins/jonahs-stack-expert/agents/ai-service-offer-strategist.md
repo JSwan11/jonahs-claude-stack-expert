@@ -2,6 +2,7 @@
 name: ai-service-offer-strategist
 description: "Use to package and price AI help you sell to other businesses: who it's for, scope edges, three options, a running-cost check, a guarantee you can keep and the capacity math."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

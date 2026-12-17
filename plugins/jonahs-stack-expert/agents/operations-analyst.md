@@ -2,6 +2,7 @@
 name: operations-analyst
 description: "Use to audit a small organization's back office (bookings, payments, customer lists, inventory, email lists) and turn it into a scoped, owned list of fixes."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

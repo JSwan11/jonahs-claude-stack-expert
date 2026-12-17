@@ -2,6 +2,7 @@
 name: shorts-platform-specialist
 description: "Use for TikTok and YouTube Shorts mechanics: captions, hashtags, audio, covers, length and ranking, sourced to each platform's own docs. Flags unverified claims."
 model: opus
+effort: medium
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

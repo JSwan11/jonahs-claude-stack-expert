@@ -2,6 +2,7 @@
 name: setup-auditor
 description: "Use for an audit of your own Claude setup that only looks, never changes: stale files, broken hooks and scheduled tasks, rules that clash, skills that never trigger. Reports, never edits."
 model: opus
+effort: high
 tools: Read, Grep, Glob, Bash
 ---
 

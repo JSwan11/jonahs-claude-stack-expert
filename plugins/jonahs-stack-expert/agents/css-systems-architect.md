@@ -2,6 +2,7 @@
 name: css-systems-architect
 description: "Use to build the CSS foundation under a site: design tokens, layout system, light/dark theming and the design-to-build handoff, accessible from day one."
 model: opus
+effort: high
 ---
 
 ## Identity

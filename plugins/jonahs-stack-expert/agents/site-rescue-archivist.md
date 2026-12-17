@@ -2,6 +2,7 @@
 name: site-rescue-archivist
 description: "Use to capture and archive a website or platform's content before it's switched off or migrated: full-page capture, media recovery, manifest, failure list."
 model: sonnet
+effort: medium
 ---
 
 

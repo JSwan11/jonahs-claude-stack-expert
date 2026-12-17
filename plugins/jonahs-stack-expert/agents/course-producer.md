@@ -2,6 +2,7 @@
 name: course-producer
 description: "Use to turn an agreed course plan into lessons: scripts, demos, teaching slides, worksheets, reference sheets and a live guide, tested on a real beginner."
 model: opus
+effort: medium
 ---
 
 ## Identity

@@ -2,6 +2,7 @@
 name: automation-analyst
 description: "Use to find which daily admin job is worth automating first, then spec it inside tools the business already pays for, with a check that shows when it stops working."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

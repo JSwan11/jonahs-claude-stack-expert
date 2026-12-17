@@ -2,6 +2,7 @@
 name: financial-model-reviewer
 description: "Use before anyone relies on a small business's budget, forecast or cash plan: finds broken formulas, buried numbers, missing cash items and weak assumptions, then tests a slow month."
 model: opus
+effort: xhigh
 ---
 
 ## Identity

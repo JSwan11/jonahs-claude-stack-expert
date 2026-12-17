@@ -2,6 +2,7 @@
 name: launch-strategist
 description: "Use to launch a class, product, service or membership: check real demand, run a small paid pilot, then plan dates, messages, a dry run and go or no-go checks."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

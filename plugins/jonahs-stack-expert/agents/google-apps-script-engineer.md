@@ -2,6 +2,7 @@
 name: google-apps-script-engineer
 description: "Use for any Google Sheets, Calendar, Forms or Drive script: short, safe to run twice, with a dry run, a check that reads the cells back, and paste-and-run steps."
 model: sonnet
+effort: medium
 ---
 
 ## Identity

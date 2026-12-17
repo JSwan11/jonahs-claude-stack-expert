@@ -195,7 +195,9 @@ The **"waiting on you" list** can be a plain script too. It searches your projec
 
 ## 6. How to schedule them
 
-Pick the one that matches your computer. All three do the same job: start a command at a set time.
+The first three run on your own computer, so pick the one that matches it. All three do the same job: start a
+command at a set time. The fourth, cloud scheduled tasks, runs on Anthropic's servers and keeps going with your
+computer off. The table at the end of this section helps you choose.
 
 ### Windows: Task Scheduler
 
@@ -263,6 +265,54 @@ The desktop app can run a prompt on a schedule without any of the above. Per the
 It only runs while the app is open and the computer is awake. A run missed while the computer slept gets one
 catch-up when it wakes. That suits the prompt-based jobs (feature scan, morning brief). For a plain script like the
 health check, Task Scheduler or launchd is steadier, since they don't need the app open.
+
+### Cloud scheduled tasks (your computer can be off)
+
+A cloud scheduled task runs a prompt on Anthropic's servers on a schedule, so it runs while your computer is off or
+asleep. Per the [cloud scheduled tasks page](https://code.claude.com/docs/en/routines), there are three ways to make
+one:
+
+- **In Claude Code:** type `/schedule` and describe the job, for example
+  `/schedule every Monday at 8am, read the Claude Code release notes and list what's new`. This needs you signed in
+  with your claude.ai account. `/schedule list` shows your tasks, and `/schedule run` starts one now so you can test it.
+- **On the web:** go to [claude.ai/code/routines](https://claude.ai/code/routines) and click **New task**.
+- **In the desktop app:** the Code tab, then **Scheduled**, then **New task**. Leave **Only on this computer** off.
+
+What a cloud task can reach, and what it can't:
+
+| It can | It can't |
+|---|---|
+| Work on the GitHub repos you pick. Each run starts from a fresh copy, and any changes go on a branch whose name starts with `claude/` | Read files on your computer: your `~/.claude` folder, project folders that aren't on GitHub, or anything else local |
+| Use the connectors from your claude.ai account, such as email or calendar | Run your local scripts, such as `health_check.py` or Vale |
+| Run as often as once an hour | Run more often than once an hour |
+
+A few things to know before you rely on one:
+
+- It's on the Pro, Max, Ultra, Team and Enterprise plans. On Team and Enterprise, an owner has to turn it on.
+- Every run uses your plan's usage, the same as a chat.
+- Runs start in auto mode, which approves most actions without asking (see [Permissions](PERMISSIONS.md)). So
+  remove every connector the job doesn't need, and put "report only: never send, post, delete or push" in the
+  instructions unless you want it to act.
+- It's a research preview, so the details may change. Check the page above before you build on it.
+
+Of the six jobs, the **new-feature scan** is the natural fit: it only reads public pages. The **morning brief**
+works if your `PROGRESS.md` files live in a GitHub repo. The health check, tidy report, spend alert and waiting
+list all read files on your computer, so they stay local.
+
+### Cloud or desktop?
+
+| If the job... | Pick |
+|---|---|
+| Has to run while your computer is off or asleep | Cloud |
+| Reads files on your computer, or runs a local script | Desktop app, Task Scheduler or launchd |
+| Works from a GitHub repo and nothing else | Cloud |
+| Needs to run more often than once an hour | Task Scheduler or launchd |
+| Is a plain script with no Claude call, and you don't want it touching your plan usage | Task Scheduler or launchd |
+| Is a prompt that reads public web pages, like the feature scan | Either. Cloud if you want it to run with the computer off |
+| Is on a Team or Enterprise plan where cloud tasks aren't turned on yet | Desktop app |
+
+For Dana, the daily health check runs in Task Scheduler on the shop computer, and the feature scan runs in the cloud
+on Monday mornings, whether or not anyone's switched the computer on.
 
 ## 7. A short checklist before you trust a job
 

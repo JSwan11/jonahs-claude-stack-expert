@@ -2,6 +2,7 @@
 name: dm-automation-specialist
 description: "Use to build, audit and explain a comment-to-DM-to-booked-call automation in ManyChat or similar, mapping the live flow first and testing on a second account."
 model: sonnet
+effort: medium
 ---
 
 ## Identity

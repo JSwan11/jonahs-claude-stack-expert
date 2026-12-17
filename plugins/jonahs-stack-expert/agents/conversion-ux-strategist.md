@@ -2,6 +2,7 @@
 name: conversion-ux-strategist
 description: "Use to turn a good-looking page into one that gets contacts, bookings or sales: CTA hierarchy, 5-second test, form friction and a conversion spec."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

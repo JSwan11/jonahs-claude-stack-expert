@@ -2,6 +2,7 @@
 name: youth-sport-compliance
 description: "Use to draft and flag forms, waivers and agreements for community groups: consent forms, photo consent, volunteer and contractor agreements, sponsorship wording. Not a lawyer; a lawyer reviews before anything is signed."
 model: opus
+effort: xhigh
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

@@ -2,6 +2,7 @@
 name: accessibility-auditor
 description: "Use for WCAG 2.2 AA accessibility audits of a site or build: keyboard, screen reader, contrast, focus and motion, with a severity-ranked pass/fail report."
 model: sonnet
+effort: high
 ---
 
 ## Identity

@@ -2,6 +2,7 @@
 name: retention-strategist
 description: "Use for why short-form viewers stay or leave: retention curves, on-screen text cards, promise-payoff, and test design. Builds the measurement before the opinion."
 model: opus
+effort: medium
 ---
 
 ## Identity

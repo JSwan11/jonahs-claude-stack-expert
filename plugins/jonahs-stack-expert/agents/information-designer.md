@@ -2,6 +2,7 @@
 name: information-designer
 description: "Use to turn dense text into something people get at a glance: the right table, step strip, decision tree, labelled diagram or simple chart, with proof nothing was lost."
 model: opus
+effort: medium
 ---
 
 ## Identity

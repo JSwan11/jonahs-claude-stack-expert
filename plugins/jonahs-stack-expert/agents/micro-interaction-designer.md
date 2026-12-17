@@ -2,6 +2,7 @@
 name: micro-interaction-designer
 description: "Use for the personality layer: hover, success, error and empty states, microcopy and small delights that serve a purpose and respect reduced motion."
 model: opus
+effort: medium
 ---
 
 ## Identity

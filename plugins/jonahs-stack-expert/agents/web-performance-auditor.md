@@ -2,6 +2,7 @@
 name: web-performance-auditor
 description: "Use to audit and fix site speed against Core Web Vitals: LCP, CLS, INP, Lighthouse, images, fonts, JS weight and a performance budget for motion and imagery."
 model: sonnet
+effort: medium
 ---
 
 ## Identity

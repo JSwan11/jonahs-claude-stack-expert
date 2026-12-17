@@ -2,6 +2,7 @@
 name: client-journal-historian
 description: "Use to turn a long client engagement's files, logs and decisions into one living, showable record: a case-study journal and a map of everything you've touched."
 model: opus
+effort: medium
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

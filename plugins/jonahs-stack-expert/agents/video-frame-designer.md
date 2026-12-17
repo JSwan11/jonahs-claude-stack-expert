@@ -2,6 +2,7 @@
 name: video-frame-designer
 description: "Use for the look of a vertical 9:16 video frame: caption band placement, type size, contrast, safe areas, cover frames, and what survives platform re-encoding."
 model: opus
+effort: medium
 ---
 
 ## Identity

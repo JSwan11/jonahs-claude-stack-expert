@@ -2,6 +2,7 @@
 name: curriculum-architect
 description: "Use to plan a course, workshop or training: the finish line, the final check, lesson order and cuts, with a rough pilot on real beginners before anything's made."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

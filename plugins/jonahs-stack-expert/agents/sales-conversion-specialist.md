@@ -2,6 +2,7 @@
 name: sales-conversion-specialist
 description: "Use to fix the sales conversation itself: first replies, call questions (SPIN, gap selling), full objection answers and follow-ups, built from your real messages."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

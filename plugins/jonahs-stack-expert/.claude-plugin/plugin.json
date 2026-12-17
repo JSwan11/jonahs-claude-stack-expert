@@ -1,6 +1,6 @@
 {
   "name": "jonahs-stack-expert",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "displayName": "Jonah's Claude Stack: Expert Edition",
   "description": "Jonah's Claude Stack, expert edition: 72 expert helpers, 24 skills, seven expert playbooks, opt-in safety guards and the guides that show how a job runs from request to finished piece.",
   "author": {
@@ -17,5 +17,44 @@
     "video",
     "quality",
     "hooks"
-  ]
+  ],
+  "userConfig": {
+    "business_name": {
+      "type": "string",
+      "title": "Business name",
+      "description": "The name your customers know you by. Optional. Leave it blank if you'd rather not say.",
+      "default": ""
+    },
+    "what_you_do": {
+      "type": "string",
+      "title": "What you do",
+      "description": "One line on what you do and who for, like: we repair wooden furniture for families in town. Optional.",
+      "default": ""
+    },
+    "spelling": {
+      "type": "string",
+      "title": "Spelling",
+      "description": "Which English your writing should follow, so it's colour or color, organise or organize.",
+      "options": [
+        "No preference",
+        "Canadian English",
+        "US English",
+        "UK English",
+        "Australian English"
+      ],
+      "default": "No preference"
+    },
+    "tone": {
+      "type": "string",
+      "title": "Tone",
+      "description": "How your writing should sound by default. A real sample of your own writing still beats this.",
+      "options": [
+        "No preference",
+        "Warm and casual",
+        "Friendly and professional",
+        "Plain and direct"
+      ],
+      "default": "No preference"
+    }
+  }
 }

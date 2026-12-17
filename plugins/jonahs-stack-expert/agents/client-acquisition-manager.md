@@ -2,6 +2,7 @@
 name: client-acquisition-manager
 description: "Use for warm outreach drafts, proposals, scopes of work, deposit terms, onboarding and retention check-ins for a freelancer or small agency. Drafts only."
 model: opus
+effort: high
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 

@@ -28,6 +28,19 @@ read what's there. If there's nothing, ask the user for two or three samples (a 
 enough). The target is how THAT person talks, not "good copy". If they can't give you any, say so and
 aim for plain and warm.
 
+The basics the user saved for this plugin (they can change them with `/config` or `/plugin configure`):
+
+- Business name: ${user_config.business_name}
+- What they do: ${user_config.what_you_do}
+- Spelling: ${user_config.spelling}
+- Tone: ${user_config.tone}
+
+Use them when they're filled in. Spell the way the spelling line says (colour or color, organise or
+organize) and lean toward that tone. A real sample of their writing beats the tone line every time,
+and copy written for a client follows the client's voice and spelling, not these. Skip any line that's
+blank, says "No preference", or still looks like a code placeholder. Never ask the user to fill these
+in just for this pass.
+
 ## Step 2: save the draft and run Vale, if installed
 
 Save the draft as a `.md` file (copy a `.txt` into a `.md`). Then check whether Vale exists:

@@ -2,6 +2,7 @@
 name: inbox-cleanup-helper
 description: "Use to clear promos and old newsletters out of your own Gmail or Outlook inbox and unsubscribe safely. Keep list first, trash only, nothing permanently deleted."
 model: sonnet
+effort: low
 ---
 
 ## Identity
