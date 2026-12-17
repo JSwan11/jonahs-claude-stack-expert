@@ -131,12 +131,10 @@ claude plugin install jonahs-stack-expert@jonahs-claude-stack-expert
 
 Then start a new chat and type `/setup-expert Build my Claude setup. Start with Part 0.`
 
-**Starter or Expert?** This edition includes everything in the starter,
-[Jonah's Claude Stack](https://github.com/JSwan11/jonahs-claude-stack), plus the extra helpers, the expert panel, the
-guards and the guides. The starter is smaller and easier to take in if you're new. Install one or the other, never
-both, or you'll get two copies of every helper. If you already have the starter, uninstall it first (`/plugin`, or
-`claude plugin uninstall jonahs-stack@jonahs-claude-stack` in a terminal). Your project folders and notes stay as they
-are.
+**Already have my starter edition?** This edition includes everything in it, plus the extra helpers, the expert
+panel, the guards and the guides. Install one or the other, never both, or you'll get two copies of every helper. If
+you have the starter, uninstall it first (`/plugin`, or `claude plugin uninstall jonahs-stack@jonahs-claude-stack` in
+a terminal). Your project folders and notes stay as they are.
 
 ## Good to know
 
@@ -144,6 +142,7 @@ are.
 - It never asks for passwords or keys, and unwanted files get moved to a folder called `_old`, never deleted.
 - Every business and person in the examples is made up. There's no client work in this repo.
 - The years of experience in each helper are a role for Claude to play. The named methods and checks do the work.
+- Found a problem or have an idea? Open an issue on [this repo's Issues page](https://github.com/JSwan11/jonahs-claude-stack-expert/issues).
 - To update, ask Claude to "update the jonahs-stack-expert plugin", then start a new chat. The [changelog](CHANGELOG.md) says what changed in each version.
 
 ## Credits and licence

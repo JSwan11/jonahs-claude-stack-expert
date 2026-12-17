@@ -4,9 +4,7 @@ Every release bumps `version` in `plugins/jonahs-stack-expert/.claude-plugin/plu
 newest first. Claude Code only offers an update when that version number changes. The two
 editions number their releases separately.
 
-This edition contains everything in the starter,
-[Jonah's Claude Stack](https://github.com/JSwan11/jonahs-claude-stack), plus more. Shared files are kept the same in
-both repos.
+This edition contains everything in the starter edition, plus more. Shared files are kept the same in both.
 
 ## 1.1.1 (2026-12-15)
 - One helper step reads more plainly.
