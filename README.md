@@ -110,16 +110,17 @@ Python 3.8 or newer, and `/guardrails` tells you if it's missing.
 2. Paste this and press Enter:
 
 ```txt
+Read https://raw.githubusercontent.com/JSwan11/jonahs-claude-stack-expert/main/SETUP.md and follow it.
+```
+
+Claude walks you through the rest and asks before every change. If that link won't open for some reason, this paste
+does the same job through GitHub's own tool:
+
+```txt
 Read SETUP.md from the GitHub repo JSwan11/jonahs-claude-stack-expert and follow it. If you need the GitHub CLI for that, help me sign in (I'll run gh auth login --web myself in a terminal, then gh auth setup-git), and ask before you install anything.
 ```
 
-Claude walks you through the rest and asks before every change. You sign in on GitHub's own page, never in the chat.
-That paste works whether the repo is private (you've accepted an invite) or public. Once it's public, this shorter one
-works too:
-
-```txt
-Read https://raw.githubusercontent.com/JSwan11/jonahs-claude-stack-expert/main/SETUP.md and follow it.
-```
+You sign in on GitHub's own page, never in the chat.
 
 **Comfortable with a terminal?** Run:
 
